@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kỹ năng Thảo luận, Tranh luận & Chất vấn — Chuyên đề HĐND</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette */
+    --bg:#FBF8F2; --bg-alt:#F4EDE0; --paper:#FFFFFF;
+    --ink:#231C18; --muted:#6E635A;
+    --red:#8C1D24; --red-deep:#6B141A; --red-ink:#46101A;
+    --gold:#B68A3E; --gold-soft:#D8B765;
+    --line:rgba(35,28,24,.12); --line-soft:rgba(35,28,24,.07);
+    /* type scale (1920x1080) */
+    --type-display:150px; --type-title:64px; --type-subtitle:40px;
+    --type-body:31px; --type-small:25px; --type-eyebrow:24px;
+    /* spacing */
+    --pad-top:96px; --pad-bottom:84px; --pad-x:110px;
+    --gap-title:42px; --gap-item:26px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0c0a09;}
+  deck-stage:not(:defined){visibility:hidden;}
+  deck-stage{
+    font-family:'Be Vietnam Pro',system-ui,sans-serif;
+    color:var(--ink);
+    font-feature-settings:"tnum" 1,"lnum" 1;
+    -webkit-font-smoothing:antialiased;
+  }
+  section{
+    background:var(--bg);
+    overflow:hidden;
+  }
+
+  /* ---------- shared blocks ---------- */
+  .frame{
+    position:absolute; inset:0;
+    padding:var(--pad-top) var(--pad-x) var(--pad-bottom);
+    display:flex; flex-direction:column;
+  }
+  .eyebrow{
+    display:flex; align-items:center; gap:18px;
+    font-size:var(--type-eyebrow); font-weight:700;
+    letter-spacing:.22em; text-transform:uppercase;
+    color:var(--red);
+  }
+  .eyebrow::before{
+    content:""; width:46px; height:3px; background:var(--gold); flex:none;
+  }
+  .eyebrow .dim{color:var(--muted);font-weight:600;letter-spacing:.22em;}
+  .stitle{
+    font-size:var(--type-title); font-weight:800; line-height:1.04;
+    letter-spacing:-.012em; margin:0; color:var(--ink); text-wrap:balance;
+  }
+  .lead{
+    font-size:var(--type-subtitle); font-weight:400; line-height:1.3;
+    color:var(--muted); margin:0; max-width:1380px; text-wrap:pretty;
+  }
+  .lead b{color:var(--ink);font-weight:600;}
+  .pagefoot{
+    position:absolute; left:var(--pad-x); right:var(--pad-x); bottom:46px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:24px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--muted); font-weight:600;
+  }
+  .pagefoot .dot{color:var(--gold);}
+
+  /* ---------- cover ---------- */
+  .cover{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(120% 100% at 15% 0%, #7c1820 0%, var(--red-deep) 46%, var(--red-ink) 100%);
+    color:#F6EFE2;
+    padding:var(--pad-top) 120px var(--pad-bottom);
+    display:flex; flex-direction:column;
+  }
+  .cover .bord{position:absolute; inset:38px; border:1px solid rgba(216,183,101,.40);}
+  .cover .bord::before,.cover .bord::after{
+    content:""; position:absolute; width:16px; height:16px; border:2px solid var(--gold-soft);
+  }
+  .cover .bord::before{top:-2px;left:-2px;border-right:0;border-bottom:0;}
+  .cover .bord::after{bottom:-2px;right:-2px;border-left:0;border-top:0;}
+  .cover-eyebrow{
+    position:relative; z-index:1;
+    font-size:var(--type-eyebrow); font-weight:600; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--gold-soft);
+  }
+  .cover-mid{position:relative;z-index:1;margin-top:auto;margin-bottom:auto;}
+  .cover h1{
+    font-size:104px; font-weight:800; line-height:1.02; letter-spacing:-.02em;
+    margin:0; max-width:1500px; text-wrap:balance;
+  }
+  .cover h1 .accent{color:var(--gold-soft);}
+  .cover .rule{width:120px;height:3px;background:var(--gold);margin:40px 0 30px;}
+  .cover .subtitle{
+    font-size:34px; font-weight:300; color:rgba(246,239,226,.82);
+    letter-spacing:.01em; max-width:1100px; margin:0;
+  }
+  .cover-foot{
+    position:relative; z-index:1; display:flex; align-items:flex-end;
+    justify-content:space-between; gap:40px;
+  }
+  .speaker .role{font-size:24px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:12px;}
+  .speaker .name{font-size:44px;font-weight:700;letter-spacing:.01em;}
+  .speaker .titleline{font-size:25px;font-weight:300;color:rgba(246,239,226,.74);margin-top:8px;line-height:1.45;}
+  .cover-foot .org{text-align:right;font-size:24px;font-weight:300;color:rgba(246,239,226,.7);line-height:1.5;}
+
+  /* ---------- divider ---------- */
+  .divider{
+    position:absolute; inset:0;
+    background:
+      radial-gradient(130% 120% at 85% 100%, #7c1820 0%, var(--red-deep) 50%, var(--red-ink) 100%);
+    color:#F6EFE2;
+    padding:var(--pad-top) 120px var(--pad-bottom);
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .divider .roman{
+    position:absolute; right:96px; top:50%; transform:translateY(-50%);
+    font-size:520px; font-weight:800; line-height:.7; letter-spacing:-.04em;
+    color:rgba(216,183,101,.85); -webkit-text-stroke:2px rgba(232,200,122,.95);
+    pointer-events:none; user-select:none;
+  }
+  .div-label{
+    position:relative;z-index:1;
+    font-size:var(--type-eyebrow); font-weight:700; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--gold-soft);
+    display:flex; align-items:center; gap:18px;
+  }
+  .div-label::before{content:"";width:54px;height:3px;background:var(--gold);}
+  .div-title{
+    position:relative;z-index:1;
+    font-size:96px; font-weight:800; line-height:1.02; letter-spacing:-.02em;
+    margin:30px 0 0; max-width:1200px;
+  }
+  .div-sub{
+    position:relative;z-index:1;
+    font-size:34px; font-weight:300; color:rgba(246,239,226,.82);
+    margin:34px 0 0; max-width:1040px; line-height:1.42;
+  }
+  .div-tag{
+    position:relative;z-index:1; display:inline-flex; align-items:center; gap:12px;
+    align-self:flex-start; margin-top:42px;
+    font-size:24px; font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--red-ink); background:var(--gold-soft); padding:11px 22px;
+  }
+
+  /* ---------- columns / cards ---------- */
+  .body{display:flex;flex-direction:column;flex:1;min-height:0;}
+  .head-block{margin-bottom:var(--gap-title);}
+  .head-block .eyebrow{margin-bottom:24px;}
+  .grid{display:grid;gap:30px;flex:1;align-content:start;}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g4{grid-template-columns:repeat(2,1fr);}
+
+  .card{
+    background:var(--paper); border:1px solid var(--line);
+    padding:40px 38px; display:flex; flex-direction:column; gap:16px;
+    position:relative;
+  }
+  .card .ix{
+    font-size:24px; font-weight:800; letter-spacing:.04em; color:var(--gold);
+    font-feature-settings:"tnum" 1;
+  }
+  .card h3{font-size:34px;font-weight:700;margin:0;letter-spacing:-.01em;line-height:1.12;}
+  .card h3 .vn{color:var(--red);}
+  .card p{font-size:var(--type-small);font-weight:400;color:var(--muted);margin:0;line-height:1.42;text-wrap:pretty;}
+  .card p b{color:var(--ink);font-weight:600;}
+
+  /* roadmap (3 skills) cards with top rule */
+  .skillcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--red);padding:42px 36px 40px;display:flex;flex-direction:column;}
+  .skillcard .rn{font-size:30px;font-weight:800;color:var(--gold);letter-spacing:.1em;margin-bottom:18px;}
+  .skillcard h3{font-size:42px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em;}
+  .skillcard .verb{font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:20px;}
+  .skillcard p{font-size:var(--type-small);color:var(--muted);margin:0;line-height:1.44;flex:1;}
+  .skillcard .spirit{margin-top:24px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:24px;font-weight:600;color:var(--ink);}
+  .skillcard .spirit em{color:var(--gold);font-style:normal;font-weight:700;}
+
+  /* hero word(s) */
+  .triad{display:flex;align-items:baseline;gap:30px;flex-wrap:wrap;font-weight:800;letter-spacing:-.01em;line-height:1;}
+  .triad .w{font-size:84px;color:var(--red);}
+  .triad .sep{font-size:54px;color:var(--gold);font-weight:300;}
+
+  /* principle list */
+  .plist{display:flex;flex-direction:column;gap:22px;margin:0;padding:0;list-style:none;}
+  .plist li{display:flex;gap:22px;align-items:baseline;}
+  .plist .n{flex:none;font-size:24px;font-weight:800;color:var(--gold);width:34px;font-feature-settings:"tnum" 1;}
+  .plist .tx{font-size:var(--type-body);line-height:1.34;}
+  .plist .tx b{font-weight:700;}
+  .plist .tx .sub{color:var(--muted);font-weight:400;}
+
+  /* framework flow */
+  .flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;flex:1;align-items:stretch;}
+  .flow.f4{grid-template-columns:repeat(4,1fr);}
+  .fstep{padding:38px 40px;display:flex;flex-direction:column;gap:18px;position:relative;border-top:3px solid var(--line);}
+  .fstep:not(:last-child){border-right:1px solid var(--line-soft);}
+  .fstep .fn{font-size:26px;font-weight:800;color:var(--paper);background:var(--red);width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .fstep h4{font-size:32px;font-weight:800;margin:0;letter-spacing:-.01em;}
+  .fstep h4 .k{color:var(--red);}
+  .fstep p{font-size:24px;color:var(--muted);margin:0;line-height:1.42;text-wrap:pretty;}
+  .fstep p b{color:var(--ink);font-weight:600;}
+
+  /* mistakes */
+  .miss{display:flex;flex-direction:column;gap:18px;margin:0;padding:0;list-style:none;}
+  .miss.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;}
+  .miss li{display:flex;gap:22px;align-items:baseline;padding-bottom:16px;border-bottom:1px solid var(--line-soft);}
+  .miss .x{flex:none;color:var(--red);font-weight:800;font-size:26px;line-height:1.2;}
+  .miss .mt{font-size:27px;line-height:1.32;}
+  .miss .mt b{font-weight:700;}
+  .miss .mt span{color:var(--muted);}
+
+  /* statement slide */
+  .statement{position:absolute;inset:0;background:var(--bg-alt);display:flex;flex-direction:column;justify-content:center;padding:var(--pad-top) 150px;}
+  .statement .eyebrow{margin-bottom:46px;}
+  .statement .neg{font-size:46px;font-weight:400;color:var(--muted);margin:0 0 26px;letter-spacing:-.01em;}
+  .statement .neg s{text-decoration-color:var(--red);text-decoration-thickness:3px;}
+  .statement .pos{font-size:62px;font-weight:800;line-height:1.16;letter-spacing:-.015em;margin:0;max-width:1500px;text-wrap:balance;}
+  .statement .pos .hl{color:var(--red);}
+  .statement .pos .gl{color:var(--gold);}
+
+  /* two-panel (opening) */
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1;align-content:stretch;}
+  .panel{padding:40px 50px;display:flex;flex-direction:column;justify-content:center;}
+  .panel:first-child{border-right:1px solid var(--line);}
+  .panel .pk{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:14px;}
+  .panel .pk::before{content:"";width:36px;height:3px;background:var(--gold);}
+  .panel .pt{font-size:48px;font-weight:800;letter-spacing:-.01em;line-height:1.06;margin:0 0 18px;}
+  .panel .pd{font-size:27px;color:var(--muted);line-height:1.42;margin:0;text-wrap:pretty;}
+
+  /* callout under content */
+  .callout{
+    margin-top:30px; background:var(--red-ink); color:#F6EFE2;
+    padding:30px 40px; display:flex;align-items:center;gap:26px;
+  }
+  .callout .mk{font-size:30px;color:var(--gold-soft);font-weight:800;flex:none;}
+  .callout p{margin:0;font-size:28px;line-height:1.34;font-weight:400;}
+  .callout p b{color:var(--gold-soft);font-weight:700;}
+
+  /* closing */
+  .closing{position:absolute;inset:0;background:radial-gradient(120% 110% at 50% 0%, #7c1820 0%, var(--red-deep) 50%, var(--red-ink) 100%);color:#F6EFE2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--pad-top) 160px;}
+  .closing .lead-q{font-size:40px;font-weight:300;line-height:1.4;max-width:1280px;color:rgba(246,239,226,.86);margin:0 0 50px;text-wrap:balance;}
+  .closing .lead-q b{color:var(--gold-soft);font-weight:600;}
+  .closing .thanks{font-size:74px;font-weight:800;letter-spacing:-.015em;margin:0;}
+  .closing .rule{width:120px;height:3px;background:var(--gold);margin:46px 0 34px;}
+  .closing .who{font-size:24px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;}
+
+  /* summary table */
+  .sumtable{width:100%;border-collapse:collapse;flex:1;}
+  .sumtable th,.sumtable td{text-align:left;padding:26px 30px;vertical-align:top;border-bottom:1px solid var(--line);}
+  .sumtable thead th{font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding-bottom:18px;}
+  .sumtable tbody .skill{font-size:34px;font-weight:800;color:var(--red);white-space:nowrap;}
+  .sumtable tbody td{font-size:27px;line-height:1.36;color:var(--ink);}
+  .sumtable tbody td.av{color:var(--muted);}
+  .sumtable tbody td b{font-weight:700;color:var(--ink);}
+  .sumtable .keep::before{content:"✓";color:var(--gold);font-weight:800;margin-right:12px;}
+  .sumtable .av::before{content:"✕";color:var(--red);font-weight:800;margin-right:12px;}
+
+  /* ---------- entrance animations ----------
+     Base (resting) state of every animated element is the VISIBLE end-state.
+     Motion is added ONLY inside the no-preference query and replays each time a
+     slide becomes [data-deck-active]. @media print forces everything visible so
+     PDF export / reduced-motion never show a pre-animation (hidden) frame.      */
+  :root{--ease:cubic-bezier(.16,.84,.34,1);--pop:cubic-bezier(.34,1.56,.64,1);}
+  @media (prefers-reduced-motion:no-preference){
+    /* whole-slide transition: every slide eases in (fade + gentle scale-settle)
+       when it becomes active — this is the slide-to-slide transition. */
+    [data-deck-active] > .cover,
+    [data-deck-active] > .frame,
+    [data-deck-active] > .divider,
+    [data-deck-active] > .statement,
+    [data-deck-active] > .closing{animation:slideIn .6s var(--ease) both;}
+    /* content build — slowed & sequenced to come in after the slide settles */
+    [data-deck-active] .anim {animation:fadeUp 1.0s var(--ease) .18s both;}
+    [data-deck-active] .anim2{animation:fadeUp 1.0s var(--ease) .36s both;}
+    [data-deck-active] .anim3{animation:fadeUp 1.0s var(--ease) .54s both;}
+    [data-deck-active] .anim4{animation:fadeUp 1.0s var(--ease) .72s both;}
+    [data-deck-active] .stg>*{animation:fadeUp .95s var(--ease) both;}
+    [data-deck-active] .stg>*:nth-child(1){animation-delay:.24s;}
+    [data-deck-active] .stg>*:nth-child(2){animation-delay:.42s;}
+    [data-deck-active] .stg>*:nth-child(3){animation-delay:.60s;}
+    [data-deck-active] .stg>*:nth-child(4){animation-delay:.78s;}
+    [data-deck-active] .stg>*:nth-child(5){animation-delay:.96s;}
+    [data-deck-active] .stg>*:nth-child(6){animation-delay:1.14s;}
+    /* flourishes (targets have no .anim class → no conflict) */
+    [data-deck-active] .roman{animation:romanIn 1.5s var(--ease) .3s both;}
+    [data-deck-active] .fstep .fn{animation:popIn .8s var(--pop) .62s both;}
+    [data-deck-active] .draw{animation:growX 1.2s var(--ease) .55s both;transform-origin:left center;}
+    [data-deck-active] .sumtable tbody tr{animation:fadeUp .9s var(--ease) both;}
+    [data-deck-active] .sumtable tbody tr:nth-child(1){animation-delay:.3s;}
+    [data-deck-active] .sumtable tbody tr:nth-child(2){animation-delay:.52s;}
+    [data-deck-active] .sumtable tbody tr:nth-child(3){animation-delay:.74s;}
+  }
+  @keyframes slideIn{from{opacity:0;transform:scale(1.022);}to{opacity:1;transform:none;}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(34px);}to{opacity:1;transform:none;}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.3);}62%{opacity:1;transform:scale(1.14);}100%{transform:scale(1);}}
+  @keyframes romanIn{from{opacity:0;transform:translateY(-50%) scale(.8);}to{opacity:1;transform:translateY(-50%) scale(1);}}
+  @keyframes growX{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+
+  @media print{
+    [data-deck-active] > *,
+    .anim,.anim2,.anim3,.anim4,.stg>*,.roman,.fstep .fn,.draw,.sumtable tbody tr{
+      animation:none !important;opacity:1 !important;
+    }
+    [data-deck-active] > *,
+    .anim,.anim2,.anim3,.anim4,.stg>*,.fstep .fn,.draw,.sumtable tbody tr{transform:none !important;}
+    .roman{transform:translateY(-50%) !important;}
+  }
+
+  /* tweaks panel mount */
+  #tweaks-root{position:fixed;inset:0;pointer-events:none;z-index:9999;}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- 01 COVER -->
+  <section data-label="Bìa">
+    <div class="cover">
+      <div class="bord"></div>
+      <div class="cover-eyebrow anim">Chuyên đề tập huấn · Đại biểu Hội đồng nhân dân</div>
+      <div class="cover-mid">
+        <h1 class="anim2">Kỹ năng phát biểu <span class="accent">Thảo luận, Tranh luận</span> &amp; <span class="accent">Chất vấn</span></h1>
+        <div class="rule draw"></div>
+        <p class="subtitle anim3">Nói cho trúng, nói cho đúng, nói cho đến nơi —<br>Trách nhiệm chính trị của người đại biểu dân cử.</p>
+      </div>
+      <div class="cover-foot anim3">
+        <div class="speaker">
+          <div class="role">Báo cáo viên</div>
+          <div class="name">Đỗ Mạnh Hùng</div>
+          <div class="titleline">Phó Chủ nhiệm Ủy ban về các Vấn đề Xã hội của Quốc hội khóa XIII<br>Nguyên Phó Chủ nhiệm Văn phòng Quốc hội</div>
+        </div>
+        <div class="org">Hội thảo tập huấn<br>Đại biểu Hội đồng nhân dân</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 MỞ ĐẦU -->
+  <section data-label="Mở đầu">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim">Phần mở đầu</div>
+        <h2 class="stitle anim">Lá phiếu và lời nói</h2>
+      </div>
+      <div class="panels stg">
+        <div class="panel">
+          <div class="pk">Lá phiếu</div>
+          <div class="pt">Chính kiến</div>
+          <p class="pd">Được đúc rút từ ý kiến, tâm tư, nguyện vọng của cử tri — và từ suy nghĩ, trăn trở của chính người đại biểu.</p>
+        </div>
+        <div class="panel">
+          <div class="pk">Lời nói</div>
+          <div class="pt">Bản lĩnh &amp; uy tín</div>
+          <p class="pd">Là thứ làm nên dấu ấn của người đại biểu trước cử tri và trước lịch sử nghị trường.</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">?</span>
+        <p>Cùng một vấn đề bức xúc của dân, có đại biểu nói mười phút mà hội trường thờ ơ; có đại biểu hỏi ba câu mà cả nghị trường lặng đi. Khác biệt ấy <b>không nằm ở chức vụ — mà ở kỹ năng.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ĐỊNH KHUNG -->
+  <section data-label="Định khung">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim">Định khung chuyên đề</div>
+        <h2 class="stitle anim">Ba kỹ năng — ba mục đích khác nhau</h2>
+      </div>
+      <div class="grid g3 stg">
+        <div class="skillcard">
+          <div class="rn">I</div>
+          <h3>Thảo luận</h3>
+          <div class="verb">Để đóng góp</div>
+          <p>Hoàn thiện chính sách, quyết định. Mỗi lần đăng đàn để lại một giá trị mới.</p>
+          <div class="spirit">Tinh thần: <em>xây dựng</em></div>
+        </div>
+        <div class="skillcard">
+          <div class="rn">II</div>
+          <h3>Tranh luận</h3>
+          <div class="verb">Để làm rõ</div>
+          <p>Tìm ra chân lý khi có quan điểm khác nhau — phản bác vấn đề, không phản bác con người.</p>
+          <div class="spirit">Tinh thần: <em>văn minh, sòng phẳng</em></div>
+        </div>
+        <div class="skillcard">
+          <div class="rn">III</div>
+          <h3>Chất vấn</h3>
+          <div class="verb">Để truy trách nhiệm</div>
+          <p>Truy đến cùng trách nhiệm và thúc đẩy khắc phục bằng giải pháp, mốc thời gian.</p>
+          <div class="spirit">Tinh thần: <em>sắc bén, đến cùng</em></div>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">⟡</span>
+        <p>Chung một thứ ngôn ngữ, nhưng là ba loại "võ công" khác nhau — <b>lẫn lộn chúng là lỗi dễ gặp nhất trên nghị trường.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 DIVIDER I -->
+  <section data-label="Phần I">
+    <div class="divider">
+      <div class="roman">I</div>
+      <div class="div-label anim">Phần I</div>
+      <h2 class="div-title anim2">Kỹ năng Thảo luận</h2>
+      <p class="div-sub anim3" style="width:1080px;">Kỹ năng nền tảng và được dùng nhiều nhất — "cơm ăn nước uống" hằng ngày của người đại biểu. Quá quen, nên dễ bị làm qua loa.</p>
+    </div>
+  </section>
+
+  <!-- 05 THẢO LUẬN — TƯ DUY -->
+  <section data-label="Thảo luận · Tư duy">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Thảo luận</span> <span class="dim">· Tư duy cốt lõi</span></div>
+        <h2 class="stitle anim">Ba chữ làm nên một phát biểu</h2>
+      </div>
+      <div class="triad anim2" style="margin-bottom:46px;">
+        <span class="w">Đúng</span><span class="sep">·</span><span class="w">Trúng</span><span class="sep">·</span><span class="w">Đủ</span>
+      </div>
+      <ul class="plist stg">
+        <li><span class="n">01</span><span class="tx"><b>Đúng</b> căn cứ pháp lý và thực tiễn · <b>Trúng</b> vấn đề trọng tâm · <b>Đủ</b> để người nghe hành động được, nhưng không thừa.</span></li>
+        <li><span class="n">02</span><span class="tx"><b>Phát biểu để đóng góp, không phải để có mặt.</b> <span class="sub">Mỗi lần đăng đàn phải để lại một góc nhìn mới, một số liệu mới, hoặc một kiến nghị cụ thể.</span></span></li>
+        <li><span class="n">03</span><span class="tx"><b>Đại diện, không đại ngôn.</b> <span class="sub">Nói điều cử tri cần được nói thay, không phải điều mình muốn nói cho oai. Một phát biểu chỉ nêu hiện trạng mà thiếu kiến nghị mới làm xong một nửa việc.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 THẢO LUẬN — MÔ HÌNH V-C-K -->
+  <section data-label="Thảo luận · V–C–K">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Thảo luận</span> <span class="dim">· Cấu trúc bài phát biểu</span></div>
+        <h2 class="stitle anim">Mô hình V — C — K</h2>
+      </div>
+      <div class="flow stg">
+        <div class="fstep">
+          <div class="fn">1</div>
+          <h4><span class="k">V</span>ấn đề</h4>
+          <p>Nêu trực diện điều muốn nói ngay trong <b>1–2 câu đầu</b>. Đừng vòng vo khai mạc.</p>
+        </div>
+        <div class="fstep">
+          <div class="fn">2</div>
+          <h4><span class="k">C</span>ăn cứ</h4>
+          <p>Dẫn <b>số liệu, quy định pháp luật, ý kiến cử tri</b> làm chỗ dựa cho lập luận.</p>
+        </div>
+        <div class="fstep">
+          <div class="fn">3</div>
+          <h4><span class="k">K</span>iến nghị</h4>
+          <p>Đề xuất cụ thể: <b>ai làm, làm gì, bao giờ.</b> Kết bằng kiến nghị, không kết bằng than thở.</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">→</span>
+        <p>Một lượt phát biểu 5–7 phút chỉ nên chọn <b>tối đa 2–3 ý chính</b>. Tham nói nhiều ý là nguyên nhân số một khiến bài phát biểu loãng và quá giờ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 THẢO LUẬN — THỰC CHIẾN -->
+  <section data-label="Thảo luận · Thực chiến">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Thảo luận</span> <span class="dim">· Kỹ năng thực chiến</span></div>
+        <h2 class="stitle anim">Chuẩn bị — Trình bày — Phong thái</h2>
+      </div>
+      <div class="grid g3 stg">
+        <div class="card">
+          <div class="ix">01 · CHUẨN BỊ</div>
+          <h3>"No chữ rồi mới nói"</h3>
+          <p>Đọc kỹ tờ trình, báo cáo thẩm tra; <b>đối chiếu số liệu với thực tiễn địa phương.</b> Lập "sổ tay vấn đề" và nắm chắc vài con số "biết nói".</p>
+        </div>
+        <div class="card">
+          <div class="ix">02 · TRÌNH BÀY</div>
+          <h3>Soạn ý, không đọc văn</h3>
+          <p>Một phút nói ~130–150 từ — tự căn giờ, chuẩn bị câu kết để "hạ cánh" gọn. <b>Đọc nguyên văn làm mất giao tiếp bằng mắt</b> và giảm sức thuyết phục.</p>
+        </div>
+        <div class="card">
+          <div class="ix">03 · PHONG THÁI</div>
+          <h3>Điềm tĩnh tạo uy tín</h3>
+          <p>Ánh mắt hướng về chủ tọa và hội trường, tránh dán mắt vào giấy. <b>Khoảng lặng đúng lúc còn mạnh hơn lời nói.</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 THẢO LUẬN — SAI LẦM -->
+  <section data-label="Thảo luận · Sai lầm">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Thảo luận</span> <span class="dim">· Sai lầm thường gặp</span></div>
+        <h2 class="stitle anim">Năm điều cần tránh</h2>
+      </div>
+      <ul class="miss stg">
+        <li><span class="x">✕</span><span class="mt"><b>Lan man, dàn trải.</b> <span>Nói nhiều mà không có ý nào sắc.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Đọc nguyên văn</b> <span>bản viết sẵn với giọng đều đều, tẻ nhạt.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Nói chung chung, thiếu số liệu.</b> <span>"Đề nghị quan tâm hơn nữa" là câu vô hại và vô dụng.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Trùng lặp ý người trước.</b> <span>Hãy lắng nghe và chỉ bổ sung phần mới.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>"Khen là chính", ngại va chạm.</b> <span>Đại biểu không phải để vỗ tay; nể nang là có lỗi với cử tri.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 09 DIVIDER II -->
+  <section data-label="Phần II">
+    <div class="divider">
+      <div class="roman">II</div>
+      <div class="div-label anim">Phần II</div>
+      <h2 class="div-title anim2">Kỹ năng Tranh luận</h2>
+      <p class="div-sub anim3">Nếu thảo luận là cùng nhau xây, thì tranh luận là khi có hai con đường và phải chọn con đường đúng — phép thử cao đối với bản lĩnh và văn hóa nghị trường.</p>
+    </div>
+  </section>
+
+  <!-- 10 TRANH LUẬN — TƯ DUY -->
+  <section data-label="Tranh luận · Tư duy">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Tranh luận</span> <span class="dim">· Tư duy cốt lõi</span></div>
+        <h2 class="stitle anim">Tranh luận với vấn đề, không với con người</h2>
+      </div>
+      <ul class="plist stg" style="margin-top:8px;">
+        <li><span class="n">01</span><span class="tx"><b>Tìm ra cái đúng, không thắng cái tôi.</b> <span class="sub">Mục tiêu là lợi ích chung, không phải hơn thua cá nhân.</span></span></li>
+        <li><span class="n">02</span><span class="tx"><b>Phản bác quan điểm — tuyệt đối không công kích nhân thân, động cơ.</b></span></li>
+        <li><span class="n">03</span><span class="tx"><b>Dựa trên hai trụ cột: cơ sở pháp lý và bằng chứng thực tế.</b> <span class="sub">Cảm xúc gây ấn tượng, nhưng chỉ lý lẽ và chứng cứ mới thuyết phục người trung lập.</span></span></li>
+        <li><span class="n">04</span><span class="tx"><b>Văn minh là sức mạnh, không phải sự yếu đuối.</b> <span class="sub">Người giữ được điềm tĩnh thường là người kiểm soát được cuộc tranh luận.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 TRANH LUẬN — MÔ HÌNH -->
+  <section data-label="Tranh luận · Mô hình">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Tranh luận</span> <span class="dim">· Cấu trúc một lượt phản biện</span></div>
+        <h2 class="stitle anim">Ghi nhận — Nhưng — Chứng cứ — Kết</h2>
+      </div>
+      <div class="flow f4 stg">
+        <div class="fstep">
+          <div class="fn">1</div>
+          <h4>Ghi nhận</h4>
+          <p>"Tôi chia sẻ mối quan tâm của đồng chí về…" — hạ nhiệt, tạo thiện chí.</p>
+        </div>
+        <div class="fstep">
+          <div class="fn">2</div>
+          <h4>Nhưng</h4>
+          <p>Chỉ ra điểm chưa thỏa đáng một cách trực diện.</p>
+        </div>
+        <div class="fstep">
+          <div class="fn">3</div>
+          <h4>Chứng cứ</h4>
+          <p>Đưa số liệu, quy định, thực tế làm điểm tựa cho phản biện.</p>
+        </div>
+        <div class="fstep">
+          <div class="fn">4</div>
+          <h4>Kết</h4>
+          <p>Chốt lại đề xuất của mình một cách dứt khoát.</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">✓</span>
+        <p>Trước khi phản biện, hãy "gọi đúng tên" quan điểm đối phương — <b>"Nếu tôi hiểu không nhầm, quan điểm của đồng chí là…"</b> Và chỉ phản biện lập luận mạnh nhất của họ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 TRANH LUẬN — NÊN / TRÁNH -->
+  <section data-label="Tranh luận · Nên & Tránh">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Tranh luận</span> <span class="dim">· Thực chiến &amp; sai lầm</span></div>
+        <h2 class="stitle anim">Giữ thế chủ động bằng văn minh</h2>
+      </div>
+      <div class="grid g2 stg" style="gap:0;">
+        <div class="panel" style="padding-left:0;">
+          <div class="pk">Nên</div>
+          <ul class="plist" style="gap:18px;">
+            <li><span class="n">›</span><span class="tx"><b>Vào thẳng điểm mấu chốt</b> <span class="sub">— tranh luận thường chỉ 2–3 phút, không mở bài dài.</span></span></li>
+            <li><span class="n">›</span><span class="tx"><b>Bị phản bác gay gắt → hạ giọng, không lên giọng.</b> <span class="sub">Người nóng trước thường là người đuối lý trước.</span></span></li>
+            <li><span class="n">›</span><span class="tx"><b>"Tôi xin tiếp thu ý này"</b> <span class="sub">là dấu hiệu của bản lĩnh, không phải thất bại.</span></span></li>
+          </ul>
+        </div>
+        <div class="panel" style="border-right:0;border-left:1px solid var(--line);padding-right:0;">
+          <div class="pk" style="color:var(--muted);">Tránh</div>
+          <ul class="miss" style="gap:16px;">
+            <li><span class="x">✕</span><span class="mt"><b>Công kích cá nhân</b> <span>thay vì phản biện quan điểm.</span></span></li>
+            <li><span class="x">✕</span><span class="mt"><b>Cãi để thắng bằng mọi giá,</b> <span>không chịu lùi dù đã thấy mình sai.</span></span></li>
+            <li><span class="x">✕</span><span class="mt"><b>Áp đảo bằng âm lượng</b> <span>— to tiếng không phải là mạnh lý.</span></span></li>
+            <li><span class="x">✕</span><span class="mt"><b>Đánh tráo vấn đề, suy diễn động cơ,</b> <span>hoặc sa vào tiểu tiết lạc đề.</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 DIVIDER III -->
+  <section data-label="Phần III">
+    <div class="divider">
+      <div class="roman">III</div>
+      <div class="div-label anim">Phần III · Trọng tâm</div>
+      <h2 class="div-title anim2">Kỹ năng Chất vấn</h2>
+      <p class="div-sub anim3">Hình thức giám sát trực tiếp, sắc bén nhất — nơi thể hiện rõ nhất bản lĩnh người đại biểu. Được cử tri theo dõi kỹ nhất, và cũng dễ mắc sai lầm nhất.</p>
+      <span class="div-tag anim3">Phần trọng tâm của chuyên đề</span>
+    </div>
+  </section>
+
+  <!-- 14 CHẤT VẤN — TRIẾT LÝ -->
+  <section data-label="Chất vấn · Triết lý">
+    <div class="statement">
+      <div class="eyebrow anim"><span>Chất vấn</span> <span class="dim">· Triết lý cốt lõi</span></div>
+      <p class="neg anim2"><s>Chất vấn không phải để hỏi cho biết.</s></p>
+      <p class="pos anim3">Chất vấn là để <span class="hl">truy đến cùng trách nhiệm</span> và buộc làm rõ <span class="gl">giải pháp</span>, <span class="gl">mốc thời gian</span> khắc phục.</p>
+    </div>
+  </section>
+
+  <!-- 15 CHẤT VẤN — NGUYÊN TẮC -->
+  <section data-label="Chất vấn · Nguyên tắc">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Chất vấn</span> <span class="dim">· Nguyên tắc cốt lõi</span></div>
+        <h2 class="stitle anim">Bốn nguyên tắc dẫn đường</h2>
+      </div>
+      <div class="grid g4 stg">
+        <div class="card">
+          <div class="ix">01</div>
+          <h3>Đúng địa chỉ, đúng thẩm quyền</h3>
+          <p>Hỏi đúng người chịu trách nhiệm — Chủ tịch UBND, giám đốc sở, ngành — về việc thuộc thẩm quyền của họ.</p>
+        </div>
+        <div class="card">
+          <div class="ix">02</div>
+          <h3>Ba "<span class="vn">Trúng</span>"</h3>
+          <p>Trúng vấn đề — trúng người — trúng thời điểm. Chọn vấn đề bức xúc, nóng, được nhiều cử tri quan tâm.</p>
+        </div>
+        <div class="card">
+          <div class="ix">03</div>
+          <h3>Đi đến cùng</h3>
+          <p>Mục tiêu cuối không phải câu hỏi, mà là sự chuyển biến: rõ trách nhiệm — rõ giải pháp — rõ thời hạn.</p>
+        </div>
+        <div class="card">
+          <div class="ix">04</div>
+          <h3>Vì việc, không vì người</h3>
+          <p>Sắc bén với vấn đề nhưng không hạ nhục cá nhân — mục tiêu là tháo gỡ cho dân, không phải "hạ bệ" ai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 CHẤT VẤN — CHUẨN BỊ -->
+  <section data-label="Chất vấn · Chuẩn bị">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Chất vấn</span> <span class="dim">· Chọn &amp; chuẩn bị vấn đề</span></div>
+        <h2 class="stitle anim">Hồ sơ chất vấn và đòn bẩy mạnh nhất</h2>
+      </div>
+      <div class="grid g2 stg" style="align-items:stretch;">
+        <div class="card" style="justify-content:flex-start;">
+          <div class="ix">TIÊU CHÍ CHỌN VẤN ĐỀ</div>
+          <ul class="plist" style="gap:16px;margin-top:6px;">
+            <li><span class="n">1</span><span class="tx" style="font-size:26px;">Bức xúc, ảnh hưởng nhiều người.</span></li>
+            <li><span class="n">2</span><span class="tx" style="font-size:26px;">Thuộc thẩm quyền của người bị chất vấn.</span></li>
+            <li><span class="n">3</span><span class="tx" style="font-size:26px;">Đã có đủ bằng chứng trong tay.</span></li>
+            <li><span class="n">4</span><span class="tx" style="font-size:26px;">Đã qua các kênh khác mà chưa được giải quyết.</span></li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--red-ink);border-color:var(--red-ink);color:#F6EFE2;justify-content:center;">
+          <div class="ix" style="color:var(--gold-soft);">BÍ QUYẾT QUAN TRỌNG NHẤT</div>
+          <h3 style="color:#F6EFE2;font-size:40px;line-height:1.12;">"Lời hứa cũ — kết quả thực"</h3>
+          <p style="color:rgba(246,239,226,.84);font-size:27px;">Tập hợp các <b style="color:var(--gold-soft);">cam kết, lời hứa trước đây</b> của cơ quan đó. Đối chiếu điều họ đã hứa kỳ trước với điều đã làm được — đó là đòn bẩy mạnh nhất của chất vấn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 CHẤT VẤN — CẤU TRÚC CÂU HỎI -->
+  <section data-label="Chất vấn · Câu hỏi">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Chất vấn</span> <span class="dim">· Cấu trúc câu hỏi</span></div>
+        <h2 class="stitle anim">Ngắn — Rõ — Một câu hỏi một ý</h2>
+      </div>
+      <div class="flow stg">
+        <div class="fstep">
+          <div class="fn" style="background:var(--ink);">A</div>
+          <h4>Mở</h4>
+          <p>Một câu nêu thực trạng kèm số liệu — <b>tối đa 2–3 câu</b>, không kể lể dài.</p>
+        </div>
+        <div class="fstep">
+          <div class="fn" style="background:var(--red);">B</div>
+          <h4>Hỏi trách nhiệm</h4>
+          <p><b>"Trách nhiệm thuộc về ai?</b> Đồng chí với cương vị người đứng đầu nhìn nhận trách nhiệm của mình thế nào?"</p>
+        </div>
+        <div class="fstep">
+          <div class="fn" style="background:var(--red);">C</div>
+          <h4>Hỏi giải pháp &amp; thời hạn</h4>
+          <p><b>"Giải pháp cụ thể là gì? Bao giờ giải quyết xong?</b> Cam kết trước cử tri thế nào?"</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">!</span>
+        <p>Mỗi lượt chỉ hỏi <b>1–2 ý, tách bạch</b>. Hỏi gộp nhiều ý là tạo cơ hội cho người trả lời né phần khó.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 CHẤT VẤN — TRUY VẤN -->
+  <section data-label="Chất vấn · Truy vấn">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Chất vấn</span> <span class="dim">· Kỹ thuật truy vấn</span></div>
+        <h2 class="stitle anim">Khi câu trả lời vòng vo, né tránh</h2>
+      </div>
+      <div class="grid g3 stg">
+        <div class="card">
+          <div class="ix">KỸ THUẬT "THU HẸP"</div>
+          <h3>Ép về câu hỏi đóng</h3>
+          <p>Kéo câu trả lời từ chung chung về cụ thể: <b>có hay không, bao giờ, ai chịu trách nhiệm.</b></p>
+        </div>
+        <div class="card">
+          <div class="ix">ĐỐI CHIẾU LỜI HỨA</div>
+          <h3>Trích đúng cam kết cũ</h3>
+          <p>"Tại kỳ họp trước đồng chí đã hứa hoàn thành trong quý II. <b>Đến nay kết quả ra sao và vì sao chưa đạt?</b>"</p>
+        </div>
+        <div class="card">
+          <div class="ix">GIỮ THẾ CHỦ ĐỘNG</div>
+          <h3>Kéo về câu cốt lõi</h3>
+          <p>Không bị cuốn theo phần trả lời dài; ghi chép nhanh để bắt đúng điểm né tránh mà hỏi lại.</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">”</span>
+        <p>"Tôi hỏi <b>bao giờ xong</b> — đề nghị đồng chí cho một mốc thời gian cụ thể, không phải 'trong thời gian tới'."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 CHẤT VẤN — SAI LẦM -->
+  <section data-label="Chất vấn · Sai lầm">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim"><span>Chất vấn</span> <span class="dim">· Sai lầm thường gặp</span></div>
+        <h2 class="stitle anim">Sáu điều cần tránh</h2>
+      </div>
+      <ul class="miss cols stg">
+        <li><span class="x">✕</span><span class="mt"><b>Biến thành kể lể, phát biểu.</b> <span>Mô tả hiện trạng 4 phút rồi mới hỏi — lỗi phổ biến nhất.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Hỏi để biết, thay vì truy.</b> <span>Hỏi thông tin có thể tra trong báo cáo.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Gộp quá nhiều ý trong một câu.</b> <span>Cho người trả lời chọn ý dễ, bỏ ý khó.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Nể nang, bỏ cuộc giữa chừng.</b> <span>"Cảm ơn đồng chí" rồi ngồi xuống = thất bại.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Hỏi sai thẩm quyền.</b> <span>Truy người không có thẩm quyền giải quyết.</span></span></li>
+        <li><span class="x">✕</span><span class="mt"><b>Biến thành công kích cá nhân.</b> <span>Đánh mất tính xây dựng và sự đồng tình.</span></span></li>
+      </ul>
+      <div class="callout anim3" style="margin-top:24px;">
+        <span class="mk">⟡</span>
+        <p>Hãy luôn nhớ: đang <b>CHẤT VẤN, không phải THẢO LUẬN.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 KẾT LUẬN — ĐÚC KẾT -->
+  <section data-label="Kết luận · Đúc kết">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim">Phần kết luận</div>
+        <h2 class="stitle anim">Ba kỹ năng — một gốc: nói cho có trách nhiệm</h2>
+      </div>
+      <div class="grid g3 stg">
+        <div class="skillcard">
+          <div class="rn">Thảo luận</div>
+          <h3 style="color:var(--red);">Để dựng</h3>
+          <p style="margin-top:10px;">Đóng góp, hoàn thiện chính sách và quyết định.</p>
+        </div>
+        <div class="skillcard">
+          <div class="rn">Tranh luận</div>
+          <h3 style="color:var(--red);">Để chọn đúng</h3>
+          <p style="margin-top:10px;">Làm rõ chân lý khi có hai con đường.</p>
+        </div>
+        <div class="skillcard">
+          <div class="rn">Chất vấn</div>
+          <h3 style="color:var(--red);">Để buộc phải làm</h3>
+          <p style="margin-top:10px;">Truy trách nhiệm và thúc đẩy khắc phục.</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">◆</span>
+        <p>Cả ba đều bắt đầu từ <b>sự chuẩn bị công phu</b> và kết thúc ở một điều duy nhất — <b>lợi ích của Nhân dân.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 THÔNG ĐIỆP — TÂM TẦM DŨNG KHÍ -->
+  <section data-label="Thông điệp">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim">Thông điệp đúc kết</div>
+        <h2 class="stitle anim">Kỹ năng có thể học — bản lĩnh thì phải rèn</h2>
+      </div>
+      <div class="grid g3 stg">
+        <div class="skillcard" style="border-top-color:var(--gold);">
+          <div class="rn">Tâm</div>
+          <h3>Đứng về phía cử tri</h3>
+          <p style="margin-top:12px;">Để luôn đứng về phía cử tri, dám nói điều khó nói.</p>
+        </div>
+        <div class="skillcard" style="border-top-color:var(--gold);">
+          <div class="rn">Tầm</div>
+          <h3>Nhìn ra vấn đề gốc</h3>
+          <p style="margin-top:12px;">Để đặt câu hỏi trúng và đề xuất giải pháp đúng.</p>
+        </div>
+        <div class="skillcard" style="border-top-color:var(--gold);">
+          <div class="rn">Dũng khí</div>
+          <h3>Theo đuổi đến cùng</h3>
+          <p style="margin-top:12px;">Để không nể nang, không bỏ cuộc trước điều cần lên tiếng.</p>
+        </div>
+      </div>
+      <div class="callout anim3">
+        <span class="mk">⟡</span>
+        <p>Lá phiếu và lời nói của chúng ta là <b>quyền lực được cử tri ủy thác.</b> Mỗi lần đăng đàn, hãy hình dung có hàng vạn cử tri đang dõi theo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 CẢM ƠN -->
+  <section data-label="Cảm ơn">
+    <div class="closing">
+      <p class="lead-q anim">Giữ được cái <b>Tâm</b> trong sáng, không ngừng nâng cái <b>Tầm</b>, và luôn đủ <b>Dũng khí</b> — tiếng nói của các đồng chí sẽ có sức nặng và để lại dấu ấn trong lòng cử tri.</p>
+      <div class="rule draw"></div>
+      <h2 class="thanks anim2">Xin trân trọng cảm ơn!</h2>
+      <div class="who anim3">Đỗ Mạnh Hùng · Báo cáo viên</div>
+    </div>
+  </section>
+
+  <!-- 23 PHỤ LỤC -->
+  <section data-label="Phụ lục">
+    <div class="frame">
+      <div class="head-block">
+        <div class="eyebrow anim">Phụ lục</div>
+        <h2 class="stitle anim">Bảng ghi nhớ nhanh</h2>
+      </div>
+      <table class="sumtable stg">
+        <thead>
+          <tr>
+            <th style="width:22%;">Kỹ năng</th>
+            <th style="width:42%;">Nắm chắc một điều</th>
+            <th style="width:36%;">Tránh một điều</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="skill">Thảo luận</td>
+            <td class="keep">Nói trúng — đủ — kèm kiến nghị (mô hình V–C–K).</td>
+            <td class="av">Lan man, đọc nguyên văn, nói chung chung không số liệu.</td>
+          </tr>
+          <tr>
+            <td class="skill">Tranh luận</td>
+            <td class="keep">Tranh luận với <b>vấn đề</b>, dựa trên pháp lý và chứng cứ.</td>
+            <td class="av">Công kích cá nhân, cãi để thắng, áp đảo bằng cảm xúc.</td>
+          </tr>
+          <tr>
+            <td class="skill">Chất vấn</td>
+            <td class="keep">Truy đến cùng: <b>trách nhiệm — giải pháp — thời hạn.</b></td>
+            <td class="av">Kể lể thay vì hỏi; hỏi để biết thay vì truy; nể nang bỏ cuộc.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</deck-stage>
+
+<div id="tweaks-root"></div>
+
+<script>
+// @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
+/* BEGIN USAGE */
+/**
+ * <deck-stage> — reusable web component for HTML decks.
+ *
+ * Handles:
+ *  (a) speaker notes — reads <script type="application/json" id="speaker-notes">
+ *      and posts {slideIndexChanged: N} to the parent window on nav.
+ *  (b) keyboard navigation — ←/→, PgUp/PgDn, Space, Home/End, number keys.
+ *      On touch devices, tapping the left/right half of the stage goes
+ *      prev/next — taps on links, buttons and other interactive slide
+ *      content are left alone.
+ *  (c) press R to reset to slide 0 (with a tasteful keyboard hint).
+ *  (d) bottom-center overlay showing slide count + hints, fades out on idle.
+ *  (e) auto-scaling — inner canvas is a fixed design size (default 1920×1080)
+ *      scaled with `transform: scale()` to fit the viewport, letterboxed.
+ *      Set the `noscale` attribute to render at authored size (1:1) — the
+ *      PPTX exporter sets this so its DOM capture sees unscaled geometry.
+ *  (f) print — `@media print` lays every slide out as its own page at the
+ *      design size, so the browser's Print → Save as PDF produces a clean
+ *      one-page-per-slide PDF with no extra setup.
+ *  (g) thumbnail rail — resizable left-hand column of per-slide thumbnails
+ *      (static clones). Click to navigate; ↑/↓ with a thumbnail focused to
+ *      step between slides; drag to reorder; right-click for
+ *      Skip / Move up / Move down / Delete (opens a Cancel/Delete confirm
+ *      dialog). Drag the rail's right edge to resize; width persists to
+ *      localStorage. Skipped slides carry `data-deck-skip`, are dimmed in
+ *      the rail, omitted from prev/next navigation, and hidden at print.
+ *      The rail is suppressed in presenting mode, in the host's Preview
+ *      mode (ViewerMode='none'), on `noscale`, on narrow viewports
+ *      (≤640px), and via the `no-rail` attribute. Rail mutations dispatch
+ *      a `deckchange`
+ *      CustomEvent on the element: detail = {action, from, to, slide}.
+ *
+ * Slides are HIDDEN, not unmounted. Non-active slides stay in the DOM with
+ * `visibility: hidden` + `opacity: 0`, so their state (videos, iframes,
+ * form inputs, React trees) is preserved across navigation.
+ *
+ * Lifecycle event — the component dispatches a `slidechange` CustomEvent on
+ * itself whenever the active slide changes (including the initial mount).
+ * The event bubbles and composes out of shadow DOM, so you can listen on
+ * the <deck-stage> element or on document:
+ *
+ *   document.querySelector('deck-stage').addEventListener('slidechange', (e) => {
+ *     e.detail.index         // new 0-based index
+ *     e.detail.previousIndex // previous index, or -1 on init
+ *     e.detail.total         // total slide count
+ *     e.detail.slide         // the new active slide element
+ *     e.detail.previousSlide // the prior slide element, or null on init
+ *     e.detail.reason        // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
+ *   });
+ *
+ * Persistence: none at the deck level. The host app keeps the current slide
+ * in its own URL (?slide=) and re-delivers it via location.hash on load, so a
+ * bare load with no hash always starts at slide 1.
+ *
+ * Usage:
+ *   <style>deck-stage:not(:defined){visibility:hidden}</style>
+ *   <deck-stage width="1920" height="1080">
+ *     <section data-label="Title">...</section>
+ *     <section data-label="Agenda">...</section>
+ *   </deck-stage>
+ *   <script src="deck-stage.js"><\/script>
+ *
+ * The :not(:defined) rule prevents a flash of the first slide at its
+ * authored styles before this script runs and attaches the shadow root.
+ *
+ * Slides are the direct element children of <deck-stage>. Each slide is
+ * automatically tagged with:
+ *   - data-screen-label="NN Label"   (1-indexed, for comment flow)
+ *   - data-om-validate="no_overflowing_text,no_overlapping_text,slide_sized_text"
+ *
+ * Speaker notes stay in sync because the component posts {slideIndexChanged: N}
+ * to the parent — just include the #speaker-notes script tag if asked for notes.
+ *
+ * Authoring guidance:
+ *   - Write slide bodies as static HTML inside <deck-stage>, with sizing via
+ *     CSS custom properties in a <style> block rather than JS constants.
+ *     Static slide markup is what lets the user click a heading in edit mode
+ *     and retype it directly; a slide rendered through <script type="text/babel">,
+ *     React, or a loop over a JS array has to round-trip every tweak through a
+ *     chat message instead. Reach for script-generated slides only when the
+ *     content genuinely needs interactive behaviour static HTML can't express.
+ *   - Do NOT set position/inset/width/height on the slide <section> elements —
+ *     the component absolutely positions every slotted child for you.
+ *   - Entrance animations: make the visible end-state the base style and
+ *     animate *from* hidden, so print and reduced-motion show content.
+ *     Gate the animation on [data-deck-active] and the motion query, e.g.
+ *     `@media (prefers-reduced-motion:no-preference){ [data-deck-active] .x{animation:fade-in .5s both} }`.
+ *     Avoid infinite decorative loops on slide content.
+ */
+/* END USAGE */
+
+(() => {
+  const DESIGN_W_DEFAULT = 1920;
+  const DESIGN_H_DEFAULT = 1080;
+  const OVERLAY_HIDE_MS = 1800;
+  const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
+  const FINE_POINTER_MQ = matchMedia('(hover: hover) and (pointer: fine)');
+  const NARROW_MQ = matchMedia('(max-width: 640px)');
+  // Slide-authored controls that should keep a tap instead of it navigating.
+  const INTERACTIVE_SEL = 'a[href], button, input, select, textarea, summary, label, video[controls], audio[controls], [role="button"], [onclick], [tabindex]:not([tabindex^="-"]), [contenteditable]:not([contenteditable="false" i])';
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  // Label precedence: data-label → data-screen-label (number stripped) → first heading → "Slide".
+  const getSlideLabel = (el) => {
+    const explicit = el.getAttribute('data-label');
+    if (explicit) return explicit;
+
+    const existing = el.getAttribute('data-screen-label');
+    if (existing) return existing.replace(/^\s*\d+\s*/, '').trim() || existing;
+
+    const h = el.querySelector('h1, h2, h3, [data-title]');
+    const t = h && (h.textContent || '').trim().slice(0, 40);
+    if (t) return t;
+
+    return 'Slide';
+  };
+
+  const stylesheet = `
+    :host {
+      position: fixed;
+      inset: 0;
+      display: block;
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* connectedCallback holds this until document.fonts.ready (capped 2s) so
+     * the first visible paint has the deck's real typography + final rail
+     * layout. opacity (not visibility) so the active slide can't un-hide
+     * itself via the ::slotted([data-deck-active]) visibility:visible rule.
+     * Only the stage/rail hide — the black :host background stays, so the
+     * iframe doesn't flash the page's default white. */
+    :host([data-fonts-pending]) .stage,
+    :host([data-fonts-pending]) .rail { opacity: 0; pointer-events: none; }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas {
+      position: relative;
+      transform-origin: center center;
+      flex-shrink: 0;
+      background: #fff;
+      will-change: transform;
+    }
+
+    /* Slides live in light DOM (via <slot>) so authored CSS still applies.
+       We absolutely position each slotted child to stack them. */
+    ::slotted(*) {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+    ::slotted([data-deck-active]) {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .overlay {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 6px) scale(0.92);
+      filter: blur(6px);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: #000;
+      color: #fff;
+      border-radius: 999px;
+      font-size: 12px;
+      font-feature-settings: "tnum" 1;
+      letter-spacing: 0.01em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.8,.2,1), filter 260ms ease;
+      transform-origin: center bottom;
+      z-index: 2147483000;
+      user-select: none;
+    }
+    .overlay[data-visible] {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+      filter: blur(0);
+    }
+
+    .btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: default;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.72);
+      transition: background 140ms ease, color 140ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .btn:active { background: rgba(255,255,255,0.18); }
+    .btn:focus { outline: none; }
+    .btn:focus-visible { outline: none; }
+    .btn::-moz-focus-inner { border: 0; }
+    .btn svg { width: 14px; height: 14px; display: block; }
+    .btn.reset {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0 10px 0 12px;
+      gap: 6px;
+      color: rgba(255,255,255,0.72);
+    }
+    .btn.reset .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 10px;
+      line-height: 1;
+      color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.12);
+      border-radius: 4px;
+    }
+
+    .count {
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      font-weight: 500;
+      padding: 0 8px;
+      min-width: 42px;
+      text-align: center;
+      font-size: 12px;
+    }
+    .count .sep { color: rgba(255,255,255,0.45); margin: 0 3px; font-weight: 400; }
+    .count .total { color: rgba(255,255,255,0.55); }
+
+    .divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,0.18);
+      margin: 0 2px;
+    }
+
+    /* ── Thumbnail rail ──────────────────────────────────────────────────
+       Fixed column on the left; each thumbnail is a static deep-clone of
+       the light-DOM slide scaled into a 16:9 (or design-aspect) frame. The
+       stage re-fits around it (see _fit); hidden during present / noscale
+       / print so capture geometry and fullscreen output are unchanged. */
+    .rail {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: var(--deck-rail-w, 188px);
+      background: #141414;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 10px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 2147482500;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.18) transparent;
+    }
+    .rail::-webkit-scrollbar { width: 8px; }
+    .rail::-webkit-scrollbar-track { background: transparent; margin: 2px; }
+    .rail::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.18);
+      border-radius: 4px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .rail::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.28);
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    :host([no-rail]) .rail,
+    :host([noscale]) .rail { display: none; }
+    .rail[data-presenting] { display: none; }
+    @media (max-width: 640px) {
+      .rail, .rail-resize { display: none; }
+    }
+    /* User-driven show/hide (the TweaksPanel toggle) slides instead of
+       popping. Transitions are gated on :host([data-rail-anim]) — set only
+       for the 200ms around the toggle — so window-resize and rail-width
+       drag (which also call _fit) don't lag behind the cursor. */
+    .rail[data-user-hidden] { transform: translateX(-100%); }
+    :host([data-rail-anim]) .rail { transition: transform 200ms cubic-bezier(.3,.7,.4,1); }
+    :host([data-rail-anim]) .stage { transition: left 200ms cubic-bezier(.3,.7,.4,1); }
+    :host([data-rail-anim]) .canvas { transition: transform 200ms cubic-bezier(.3,.7,.4,1); }
+    /* transition shorthand replaces rather than merges — repeat the base
+       .overlay opacity/transform/filter transitions so visibility changes
+       during the 200ms toggle window still fade instead of popping. */
+    :host([data-rail-anim]) .overlay {
+      transition: margin-left 200ms cubic-bezier(.3,.7,.4,1),
+                  opacity 260ms ease,
+                  transform 260ms cubic-bezier(.2,.8,.2,1),
+                  filter 260ms ease;
+    }
+
+    .thumb {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .thumb .num {
+      width: 16px;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: right;
+      color: rgba(255,255,255,0.55);
+      padding-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .thumb .frame {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      aspect-ratio: var(--deck-aspect);
+      background: #fff;
+      border-radius: 4px;
+      outline: 2px solid transparent;
+      outline-offset: 0;
+      overflow: hidden;
+      transition: outline-color 120ms ease;
+    }
+    .thumb:hover .frame { outline-color: rgba(255,255,255,0.25); }
+    .thumb { outline: none; }
+    .thumb:focus-visible .frame { outline-color: rgba(255,255,255,0.5); }
+    .thumb[data-current] .num { color: #fff; }
+    .thumb[data-current] .frame { outline-color: #D97757; }
+    .thumb[data-dragging] { opacity: 0.35; }
+    .thumb::before {
+      content: '';
+      position: absolute;
+      left: 24px;
+      right: 0;
+      height: 3px;
+      border-radius: 2px;
+      background: #D97757;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .thumb[data-drop="before"]::before { top: -8px; opacity: 1; }
+    .thumb[data-drop="after"]::before { bottom: -8px; opacity: 1; }
+    .thumb[data-skip] .frame { opacity: 0.35; }
+    .thumb[data-skip] .frame::after {
+      content: 'Skipped';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.45);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .ctxmenu {
+      position: fixed;
+      min-width: 150px;
+      padding: 4px;
+      background: #242424;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 7px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      z-index: 2147483100;
+      display: none;
+      font-size: 12px;
+    }
+    .ctxmenu[data-open] { display: block; }
+    .ctxmenu button {
+      display: block;
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #e8e8e8;
+      font: inherit;
+      text-align: left;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .ctxmenu button:hover:not(:disabled) { background: rgba(255,255,255,0.08); }
+    .ctxmenu button:disabled { opacity: 0.35; cursor: default; }
+    .ctxmenu hr {
+      border: 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin: 4px 2px;
+    }
+
+    .rail-resize {
+      position: fixed;
+      left: calc(var(--deck-rail-w, 188px) - 3px);
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      cursor: col-resize;
+      z-index: 2147482600;
+      touch-action: none;
+    }
+    .rail-resize:hover,
+    .rail-resize[data-dragging] { background: rgba(255,255,255,0.12); }
+    :host([no-rail]) .rail-resize,
+    :host([noscale]) .rail-resize,
+    .rail[data-presenting] + .rail-resize,
+    .rail[data-user-hidden] + .rail-resize { display: none; }
+
+    /* Delete-confirm popup — matches the SPA's ConfirmDialog layout
+       (title + message body, depressed footer with Cancel / Delete). */
+    .confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 2147483200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .confirm-backdrop[data-open] { display: flex; }
+    .confirm {
+      width: 320px;
+      max-width: calc(100vw - 32px);
+      background: #2a2a2a;
+      color: #e8e8e8;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      overflow: hidden;
+      font-family: inherit;
+      animation: deck-confirm-in 0.18s ease;
+    }
+    @keyframes deck-confirm-in {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .confirm .body { padding: 20px 20px 16px; }
+    .confirm .title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .confirm .msg { font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.65); }
+    .confirm .footer {
+      padding: 14px 20px;
+      background: #1f1f1f;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .confirm button {
+      appearance: none;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .confirm .cancel {
+      background: transparent;
+      border: 0;
+      color: rgba(255,255,255,0.8);
+    }
+    .confirm .cancel:hover { background: rgba(255,255,255,0.08); }
+    .confirm .danger {
+      background: #c96442;
+      border: 1px solid rgba(0,0,0,0.15);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(166,50,68,0.3), 0 2px 6px rgba(166,50,68,0.18);
+    }
+    .confirm .danger:hover { background: #b5563a; }
+
+    /* ── Print: one page per slide, no chrome ────────────────────────────
+       The screen layout stacks every slide at inset:0 inside a scaled
+       canvas; for print we want them in document flow at the authored
+       design size so the browser paginates one slide per sheet. The
+       @page size is set from the width/height attributes via the inline
+       <style id="deck-stage-print-page"> that connectedCallback injects
+       into <head> (the @page at-rule has no effect inside shadow DOM). */
+    @media print {
+      :host {
+        position: static;
+        inset: auto;
+        background: none;
+        overflow: visible;
+        color: inherit;
+      }
+      .stage { position: static; display: block; }
+      .canvas {
+        transform: none !important;
+        width: auto !important;
+        height: auto !important;
+        background: none;
+        will-change: auto;
+      }
+      ::slotted(*) {
+        position: relative !important;
+        inset: auto !important;
+        width: var(--deck-design-w) !important;
+        height: var(--deck-design-h) !important;
+        box-sizing: border-box !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto;
+        break-after: page;
+        page-break-after: always;
+        break-inside: avoid;
+        overflow: hidden;
+      }
+      /* :last-child alone isn't enough once data-deck-skip hides the
+         trailing slide(s) — the last *visible* slide still carries
+         break-after:page and prints a blank sheet. _markLastVisible()
+         maintains data-deck-last-visible on the last non-skipped slide. */
+      ::slotted(*:last-child),
+      ::slotted([data-deck-last-visible]) {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      ::slotted([data-deck-skip]) { display: none !important; }
+      .overlay, .rail, .rail-resize, .ctxmenu, .confirm-backdrop { display: none !important; }
+    }
+  `;
+
+  class DeckStage extends HTMLElement {
+    static get observedAttributes() { return ['width', 'height', 'noscale', 'no-rail']; }
+
+    constructor() {
+      super();
+      this._root = this.attachShadow({ mode: 'open' });
+      this._index = 0;
+      this._slides = [];
+      this._notes = [];
+      this._hideTimer = null;
+      this._mouseIdleTimer = null;
+      this._menuIndex = -1;
+
+      this._onKey = this._onKey.bind(this);
+      this._onResize = this._onResize.bind(this);
+      this._onSlotChange = this._onSlotChange.bind(this);
+      this._onMouseMove = this._onMouseMove.bind(this);
+      this._onTap = this._onTap.bind(this);
+      this._onMessage = this._onMessage.bind(this);
+      // Capture-phase close so a click anywhere dismisses the menu, but
+      // ignore clicks that land inside the menu itself — otherwise the
+      // capture handler runs before the menu's own (bubble) handler and
+      // clears _menuIndex out from under it.
+      this._onDocClick = (e) => {
+        if (this._menu && e.composedPath && e.composedPath().includes(this._menu)) return;
+        this._closeMenu();
+      };
+    }
+
+    get designWidth() {
+      return parseInt(this.getAttribute('width'), 10) || DESIGN_W_DEFAULT;
+    }
+    get designHeight() {
+      return parseInt(this.getAttribute('height'), 10) || DESIGN_H_DEFAULT;
+    }
+
+    connectedCallback() {
+      // Presenter-view popup loads deckUrl?_snthumb=...#N for its prev/cur/
+      // next thumbnails — the rail has no business rendering inside those
+      // (wrong scale, and it offsets the stage so the thumb shows a gutter).
+      if (/[?&]_snthumb=/.test(location.search)) this.setAttribute('no-rail', '');
+      this._render();
+      this._loadNotes();
+      this._syncPrintPageRule();
+      window.addEventListener('keydown', this._onKey);
+      window.addEventListener('resize', this._onResize);
+      window.addEventListener('mousemove', this._onMouseMove, { passive: true });
+      window.addEventListener('message', this._onMessage);
+      window.addEventListener('click', this._onDocClick, true);
+      this.addEventListener('click', this._onTap);
+      // Print lays every slide out as its own page, so [data-deck-active]-
+      // gated entrance styles need the attribute on every slide (not just
+      // the current one) or their content prints at the hidden base style.
+      // The transient freeze style lands BEFORE the attributes so any
+      // attribute-keyed transition fires at 0s (changing transition-
+      // duration after a transition has started doesn't affect it).
+      this._onBeforePrint = () => {
+        if (this._freezeStyle) this._freezeStyle.remove();
+        this._freezeStyle = document.createElement('style');
+        this._freezeStyle.textContent = '*,*::before,*::after{transition-duration:0s !important}';
+        document.head.appendChild(this._freezeStyle);
+        this._slides.forEach((s) => s.setAttribute('data-deck-active', ''));
+      };
+      this._onAfterPrint = () => {
+        this._applyIndex({ showOverlay: false, broadcast: false });
+        if (this._freezeStyle) { this._freezeStyle.remove(); this._freezeStyle = null; }
+      };
+      window.addEventListener('beforeprint', this._onBeforePrint);
+      window.addEventListener('afterprint', this._onAfterPrint);
+      // Initial collection + layout happens via slotchange, which fires on mount.
+      this._enableRail();
+      // Hold the stage hidden until webfonts are ready so the first visible
+      // paint has the deck's real typography — the :not(:defined) guard in
+      // the page HTML only covers custom-element upgrade, not font load.
+      // Capped so a 404'd font URL can't blank the deck indefinitely.
+      this.setAttribute('data-fonts-pending', '');
+      const reveal = () => this.removeAttribute('data-fonts-pending');
+      // rAF first: fonts.ready is a pre-resolved promise until layout has
+      // resolved the slotted text's font-family and pushed a FontFace into
+      // 'loading'. Reading it here in connectedCallback (parse-time) would
+      // settle the race in a microtask before any font fetch starts.
+      requestAnimationFrame(() => {
+        Promise.race([
+          document.fonts ? document.fonts.ready : Promise.resolve(),
+          new Promise((r) => setTimeout(r, 2000)),
+        ]).then(reveal, reveal);
+      });
+    }
+
+    _enableRail() {
+      // Idempotent — older host builds still post __omelette_rail_enabled.
+      // no-rail guard keeps the observers/stylesheet walk off the cheap path
+      // for presenter-popup thumbnail iframes (up to 9 per view).
+      if (this._railEnabled || this.hasAttribute('no-rail')) return;
+      this._railEnabled = true;
+      // Per-viewer preference — restored alongside rail width. Default on;
+      // only a stored '0' (from the TweaksPanel toggle) hides it.
+      this._railVisible = true;
+      try {
+        if (localStorage.getItem('deck-stage.railVisible') === '0') this._railVisible = false;
+      } catch (e) {}
+      // Live thumbnail updates: watch the light-DOM slides for content
+      // edits and re-clone just the affected thumb(s), debounced. Ignore
+      // the data-deck-* / data-screen-label / data-om-validate attributes
+      // this component itself writes so nav and skip don't trigger
+      // spurious refreshes.
+      const OWN_ATTRS = /^data-(deck-|screen-label$|om-validate$)/;
+      this._liveDirty = new Set();
+      this._liveObserver = new MutationObserver((records) => {
+        for (const r of records) {
+          if (r.type === 'attributes' && OWN_ATTRS.test(r.attributeName || '')) continue;
+          let n = r.target;
+          while (n && n.parentElement !== this) n = n.parentElement;
+          if (n && this._slideSet && this._slideSet.has(n)) this._liveDirty.add(n);
+        }
+        if (this._liveDirty.size && !this._liveTimer) {
+          this._liveTimer = setTimeout(() => {
+            this._liveTimer = null;
+            this._liveDirty.forEach((s) => this._refreshThumb(s));
+            this._liveDirty.clear();
+          }, 200);
+        }
+      });
+      this._liveObserver.observe(this, {
+        subtree: true, childList: true, characterData: true, attributes: true,
+      });
+      // Lazy thumbnail materialization — clone the slide only when its
+      // frame scrolls into (or near) the rail viewport. rootMargin gives
+      // ~4 thumbs of pre-load so fast scrolling doesn't flash blanks.
+      this._railObserver = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting && e.target.__deckThumb) {
+            this._materialize(e.target.__deckThumb);
+          }
+        });
+      }, { root: this._rail, rootMargin: '400px 0px' });
+      // Tweaks typically change CSS vars / attrs OUTSIDE <deck-stage>
+      // (on <html>, <body>, a wrapper div, or a <style> tag), which
+      // _liveObserver can't see. Re-snapshot author CSS (constructable
+      // sheet is shared by reference, so one replaceSync updates every
+      // thumb shadow root) and re-sync each thumb host's attrs + custom
+      // properties. In-slide DOM mutations are _liveObserver's job.
+      // Debounced so slider drags don't thrash.
+      this._onTweakChange = () => {
+        clearTimeout(this._tweakTimer);
+        this._tweakTimer = setTimeout(() => {
+          this._snapshotAuthorCss();
+          // One getComputedStyle for the whole batch — each
+          // getPropertyValue read below reuses the same computed style
+          // as long as nothing invalidates layout between thumbs.
+          const cs = getComputedStyle(this);
+          (this._thumbs || []).forEach((t) => {
+            if (t.host) this._syncThumbHostAttrs(t.host, cs);
+          });
+        }, 120);
+      };
+      window.addEventListener('tweakchange', this._onTweakChange);
+      this._snapshotAuthorCss();
+      // Build the rail now that it's enabled — slotchange already fired,
+      // so _renderRail's early-return skipped the initial build.
+      this._syncRailHidden();
+      this._renderRail();
+      this._fit();
+    }
+
+    /** Snapshot document stylesheets into a constructable sheet that each
+     *  thumbnail's nested shadow root adopts — so author CSS styles the
+     *  cloned slide content without touching this component's chrome.
+     *  Cross-origin sheets throw on .cssRules — skip them. Re-callable:
+     *  the existing constructable sheet is reused via replaceSync so every
+     *  already-adopted shadow root picks up the fresh CSS without re-adopt. */
+    _snapshotAuthorCss() {
+      // :root in an adopted sheet inside a shadow root matches nothing
+      // (only the document root qualifies), so author rules like
+      // `:root[data-voice="modern"] .serif` never reach the clones.
+      // Rewrite :root → :host and mirror <html>'s data-*/class/lang onto
+      // each thumb host (see _syncThumbHostAttrs) so the same selectors
+      // match inside the thumbnail's shadow tree.
+      const authorCss = Array.from(document.styleSheets).map((sh) => {
+        try {
+          return Array.from(sh.cssRules).map((r) => r.cssText).join('\n');
+        } catch (e) { return ''; }
+      }).join('\n')
+        // The shadow host is featureless outside the functional :host(...)
+        // form, so any compound on :root — [attr], .class, #id, :pseudo —
+        // must become :host(<compound>) not :host<compound>. Same for the
+        // html type selector (Tailwind class-strategy dark mode emits
+        // html.dark; Pico uses html[data-theme]), which has nothing to
+        // match inside the thumb's shadow tree.
+        .replace(/:root((?:\[[^\]]*\]|[.#][-\w]+|:[-\w]+(?:\([^)]*\))?)+)/g, ':host($1)')
+        .replace(/:root\b/g, ':host')
+        .replace(/(^|[\s,>~+(}])html((?:\[[^\]]*\]|[.#][-\w]+|:[-\w]+(?:\([^)]*\))?)+)(?![-\w])/g, '$1:host($2)')
+        .replace(/(^|[\s,>~+(}])html(?![-\w])/g, '$1:host');
+      // Every custom property the author references. _syncThumbHostAttrs
+      // mirrors each one's *computed* value at <deck-stage> onto the
+      // thumb host so the live value wins over the :host default above
+      // regardless of which ancestor the tweak wrote to (<html>, <body>,
+      // a wrapper div, or the deck-stage element itself all inherit
+      // down to getComputedStyle(this)).
+      this._authorVars = new Set(authorCss.match(/--[\w-]+/g) || []);
+      try {
+        if (!this._adoptedSheet) this._adoptedSheet = new CSSStyleSheet();
+        this._adoptedSheet.replaceSync(authorCss);
+      } catch (e) {
+        this._adoptedSheet = null;
+        this._authorCss = authorCss;
+      }
+    }
+
+    _syncThumbHostAttrs(host, cs) {
+      const de = document.documentElement;
+      // setAttribute overwrites but can't delete — an attr removed from
+      // <html> (toggleAttribute off, classList emptied) would linger on
+      // the host and :host([data-*]) / :host(.foo) rules would keep
+      // matching. Remove stale mirrored attrs first; iterate backward
+      // because removeAttribute mutates the live NamedNodeMap.
+      for (let i = host.attributes.length - 1; i >= 0; i--) {
+        const n = host.attributes[i].name;
+        if ((n.startsWith('data-') || n === 'class' || n === 'lang')
+            && !de.hasAttribute(n)) {
+          host.removeAttribute(n);
+        }
+      }
+      for (const a of de.attributes) {
+        if (a.name.startsWith('data-') || a.name === 'class' || a.name === 'lang') {
+          host.setAttribute(a.name, a.value);
+        }
+      }
+      // The :root→:host rewrite in _snapshotAuthorCss pins each custom
+      // property to its stylesheet default on the thumb host, shadowing
+      // the live value that would otherwise inherit. Tweaks can write the
+      // live value on any ancestor — <html>, <body>, a wrapper div, the
+      // deck-stage element — so read it as the *computed* value at
+      // <deck-stage> (which sees the whole inheritance chain) rather than
+      // trying to guess which element the author wrote to. Inline on the
+      // host beats the :host{} rule. remove-stale covers vars dropped
+      // from the stylesheet between snapshots.
+      const vars = this._authorVars || new Set();
+      for (let i = host.style.length - 1; i >= 0; i--) {
+        const p = host.style[i];
+        if (p.startsWith('--') && !vars.has(p)) host.style.removeProperty(p);
+      }
+      const live = cs || getComputedStyle(this);
+      vars.forEach((p) => {
+        const v = live.getPropertyValue(p);
+        if (v) host.style.setProperty(p, v.trim());
+        else host.style.removeProperty(p);
+      });
+    }
+
+    disconnectedCallback() {
+      window.removeEventListener('keydown', this._onKey);
+      window.removeEventListener('resize', this._onResize);
+      window.removeEventListener('mousemove', this._onMouseMove);
+      window.removeEventListener('message', this._onMessage);
+      window.removeEventListener('click', this._onDocClick, true);
+      window.removeEventListener('beforeprint', this._onBeforePrint);
+      window.removeEventListener('afterprint', this._onAfterPrint);
+      if (this._freezeStyle) { this._freezeStyle.remove(); this._freezeStyle = null; }
+      this.removeEventListener('click', this._onTap);
+      if (this._hideTimer) clearTimeout(this._hideTimer);
+      if (this._mouseIdleTimer) clearTimeout(this._mouseIdleTimer);
+      if (this._liveTimer) clearTimeout(this._liveTimer);
+      if (this._tweakTimer) clearTimeout(this._tweakTimer);
+      if (this._railAnimTimer) clearTimeout(this._railAnimTimer);
+      if (this._scaleRaf) cancelAnimationFrame(this._scaleRaf);
+      if (this._liveObserver) this._liveObserver.disconnect();
+      if (this._railObserver) this._railObserver.disconnect();
+      if (this._onTweakChange) window.removeEventListener('tweakchange', this._onTweakChange);
+    }
+
+    attributeChangedCallback() {
+      if (this._canvas) {
+        this._canvas.style.width = this.designWidth + 'px';
+        this._canvas.style.height = this.designHeight + 'px';
+        this._canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
+        this._canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
+        if (this._rail) {
+          this._rail.style.setProperty('--deck-aspect', this.designWidth + '/' + this.designHeight);
+        }
+        this._fit();
+        this._scaleThumbs();
+        this._syncPrintPageRule();
+      }
+    }
+
+    _render() {
+      const style = document.createElement('style');
+      style.textContent = stylesheet;
+
+      const stage = document.createElement('div');
+      stage.className = 'stage';
+
+      const canvas = document.createElement('div');
+      canvas.className = 'canvas';
+      canvas.style.width = this.designWidth + 'px';
+      canvas.style.height = this.designHeight + 'px';
+      canvas.style.setProperty('--deck-design-w', this.designWidth + 'px');
+      canvas.style.setProperty('--deck-design-h', this.designHeight + 'px');
+
+      const slot = document.createElement('slot');
+      slot.addEventListener('slotchange', this._onSlotChange);
+      canvas.appendChild(slot);
+      stage.appendChild(canvas);
+
+      // Overlay: compact, solid black, with clickable controls.
+      const overlay = document.createElement('div');
+      overlay.className = 'overlay export-hidden';
+      overlay.setAttribute('role', 'toolbar');
+      overlay.setAttribute('aria-label', 'Deck controls');
+      overlay.setAttribute('data-omelette-chrome', '');
+      overlay.innerHTML = `
+        <button class="btn prev" type="button" aria-label="Previous slide" title="Previous (←)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+        </button>
+        <span class="count" aria-live="polite"><span class="current">1</span><span class="sep">/</span><span class="total">1</span></span>
+        <button class="btn next" type="button" aria-label="Next slide" title="Next (→)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        </button>
+        <span class="divider"></span>
+        <button class="btn reset" type="button" aria-label="Reset to first slide" title="Reset (R)">Reset<span class="kbd">R</span></button>
+      `;
+
+      overlay.querySelector('.prev').addEventListener('click', () => this._advance(-1, 'click'));
+      overlay.querySelector('.next').addEventListener('click', () => this._advance(1, 'click'));
+      overlay.querySelector('.reset').addEventListener('click', () => this._go(0, 'click'));
+
+      // Thumbnail rail + context menu. Thumbnails are populated in
+      // _renderRail() after _collectSlides().
+      const rail = document.createElement('div');
+      rail.className = 'rail export-hidden';
+      rail.setAttribute('data-omelette-chrome', '');
+      rail.style.setProperty('--deck-aspect', this.designWidth + '/' + this.designHeight);
+      // Edge auto-scroll while dragging a thumb near the rail's top/bottom
+      // so off-screen drop targets are reachable. Native dragover fires
+      // continuously while the pointer is stationary, so a per-event nudge
+      // (ramped by edge proximity) is enough — no rAF loop needed.
+      rail.addEventListener('dragover', (e) => {
+        if (this._dragFrom == null) return;
+        const r = rail.getBoundingClientRect();
+        const EDGE = 40;
+        const dt = e.clientY - r.top;
+        const db = r.bottom - e.clientY;
+        if (dt < EDGE) rail.scrollTop -= Math.ceil((EDGE - dt) / 3);
+        else if (db < EDGE) rail.scrollTop += Math.ceil((EDGE - db) / 3);
+      });
+
+      const menu = document.createElement('div');
+      menu.className = 'ctxmenu export-hidden';
+      menu.setAttribute('data-omelette-chrome', '');
+      menu.innerHTML = `
+        <button type="button" data-act="skip">Skip slide</button>
+        <button type="button" data-act="up">Move up</button>
+        <button type="button" data-act="down">Move down</button>
+        <hr>
+        <button type="button" data-act="delete">Delete slide</button>
+      `;
+      menu.addEventListener('click', (e) => {
+        const act = e.target && e.target.getAttribute && e.target.getAttribute('data-act');
+        if (!act) return;
+        const i = this._menuIndex;
+        this._closeMenu();
+        if (act === 'skip') this._toggleSkip(i);
+        else if (act === 'up') this._moveSlide(i, i - 1);
+        else if (act === 'down') this._moveSlide(i, i + 1);
+        else if (act === 'delete') this._openConfirm(i);
+      });
+      menu.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // Rail resize handle — drag to set --deck-rail-w, persisted to
+      // localStorage so the width survives reloads.
+      const resize = document.createElement('div');
+      resize.className = 'rail-resize export-hidden';
+      resize.setAttribute('data-omelette-chrome', '');
+      resize.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        resize.setPointerCapture(e.pointerId);
+        resize.setAttribute('data-dragging', '');
+        const move = (ev) => this._setRailWidth(ev.clientX);
+        const up = () => {
+          resize.removeEventListener('pointermove', move);
+          resize.removeEventListener('pointerup', up);
+          resize.removeEventListener('pointercancel', up);
+          resize.removeAttribute('data-dragging');
+          try { localStorage.setItem('deck-stage.railWidth', String(this._railPx)); } catch (err) {}
+        };
+        resize.addEventListener('pointermove', move);
+        resize.addEventListener('pointerup', up);
+        resize.addEventListener('pointercancel', up);
+      });
+
+      // Delete-confirm dialog — mirrors the SPA's ConfirmDialog layout.
+      const confirm = document.createElement('div');
+      confirm.className = 'confirm-backdrop export-hidden';
+      confirm.setAttribute('data-omelette-chrome', '');
+      confirm.innerHTML = `
+        <div class="confirm" role="dialog" aria-modal="true">
+          <div class="body">
+            <div class="title">Delete slide?</div>
+            <div class="msg">This slide will be removed from the deck.</div>
+          </div>
+          <div class="footer">
+            <button type="button" class="cancel">Cancel</button>
+            <button type="button" class="danger">Delete</button>
+          </div>
+        </div>
+      `;
+      confirm.addEventListener('click', (e) => {
+        if (e.target === confirm) this._closeConfirm();
+      });
+      confirm.querySelector('.cancel').addEventListener('click', () => this._closeConfirm());
+      confirm.querySelector('.danger').addEventListener('click', () => {
+        const i = this._confirmIndex;
+        this._closeConfirm();
+        this._deleteSlide(i);
+      });
+
+      this._root.append(style, rail, resize, stage, overlay, menu, confirm);
+      this._canvas = canvas;
+      this._stage = stage;
+      this._slot = slot;
+      this._overlay = overlay;
+      this._rail = rail;
+      this._resize = resize;
+      this._menu = menu;
+      this._confirm = confirm;
+      this._countEl = overlay.querySelector('.current');
+      this._totalEl = overlay.querySelector('.total');
+
+      // Restore persisted rail width.
+      let rw = 188;
+      try {
+        const s = localStorage.getItem('deck-stage.railWidth');
+        if (s) rw = parseInt(s, 10) || rw;
+      } catch (err) {}
+      this._setRailWidth(rw);
+      this._syncRailHidden();
+    }
+
+    _setRailWidth(px) {
+      const w = Math.max(120, Math.min(360, Math.round(px)));
+      this._railPx = w;
+      this.style.setProperty('--deck-rail-w', w + 'px');
+      this._fit();
+      // _scaleThumbs forces a sync layout (frame.offsetWidth) then writes
+      // N transforms. During a resize drag this runs per-pointermove;
+      // coalesce to one per frame.
+      if (!this._scaleRaf) {
+        this._scaleRaf = requestAnimationFrame(() => {
+          this._scaleRaf = null;
+          this._scaleThumbs();
+        });
+      }
+    }
+
+    /** @page must live in the document stylesheet — it's a no-op inside
+     *  shadow DOM. Inject/update a single <head> style tag so the print
+     *  sheet matches the design size and Save-as-PDF yields one slide per
+     *  page with no margins. */
+    _syncPrintPageRule() {
+      const id = 'deck-stage-print-page';
+      let tag = document.getElementById(id);
+      if (!tag) {
+        tag = document.createElement('style');
+        tag.id = id;
+        document.head.appendChild(tag);
+      }
+      tag.textContent =
+        '@page { size: ' + this.designWidth + 'px ' + this.designHeight + 'px; margin: 0; } ' +
+        '@media print { html, body { margin: 0 !important; padding: 0 !important; background: none !important; overflow: visible !important; height: auto !important; } ' +
+        '* { -webkit-print-color-adjust: exact; print-color-adjust: exact; } ' +
+        // Jump authored animations/transitions to their end state so print
+        // never captures mid-entrance — pairs with the beforeprint handler
+        // in connectedCallback that sets data-deck-active on every slide.
+        '*, *::before, *::after { animation-delay: -99s !important; animation-duration: .001s !important; ' +
+        'animation-iteration-count: 1 !important; animation-fill-mode: both !important; ' +
+        'animation-play-state: running !important; transition-duration: 0s !important; } }';
+    }
+
+    _onSlotChange() {
+      // Rail mutations (delete/move) already reconcile synchronously and
+      // emit slidechange with reason 'api'; skip the async slotchange that
+      // would otherwise re-broadcast with reason 'init'.
+      if (this._squelchSlotChange) { this._squelchSlotChange = false; return; }
+      this._collectSlides();
+      this._restoreIndex();
+      this._applyIndex({ showOverlay: false, broadcast: true, reason: 'init' });
+      this._fit();
+    }
+
+    _collectSlides() {
+      const assigned = this._slot.assignedElements({ flatten: true });
+      this._slides = assigned.filter((el) => {
+        // Skip template/style/script nodes even if someone slots them.
+        const tag = el.tagName;
+        return tag !== 'TEMPLATE' && tag !== 'SCRIPT' && tag !== 'STYLE';
+      });
+      this._slideSet = new Set(this._slides);
+
+      this._slides.forEach((slide, i) => {
+        const n = i + 1;
+        slide.setAttribute('data-screen-label', `${pad2(n)} ${getSlideLabel(slide)}`);
+
+        // Validation attribute for comment flow / auto-checks.
+        if (!slide.hasAttribute('data-om-validate')) {
+          slide.setAttribute('data-om-validate', VALIDATE_ATTR);
+        }
+
+        slide.setAttribute('data-deck-slide', String(i));
+      });
+
+      if (this._totalEl) this._totalEl.textContent = String(this._slides.length || 1);
+      if (this._index >= this._slides.length) this._index = Math.max(0, this._slides.length - 1);
+      this._markLastVisible();
+      this._renderRail();
+    }
+
+    /** Tag the last non-skipped slide so print CSS can drop its
+     *  break-after (see the @media print comment above — :last-child
+     *  alone matches a hidden skipped slide). */
+    _markLastVisible() {
+      let last = null;
+      this._slides.forEach((s) => {
+        s.removeAttribute('data-deck-last-visible');
+        if (!s.hasAttribute('data-deck-skip')) last = s;
+      });
+      if (last) last.setAttribute('data-deck-last-visible', '');
+    }
+
+    _loadNotes() {
+      const tag = document.getElementById('speaker-notes');
+      if (!tag) { this._notes = []; return; }
+      try {
+        const parsed = JSON.parse(tag.textContent || '[]');
+        if (Array.isArray(parsed)) this._notes = parsed;
+      } catch (e) {
+        console.warn('[deck-stage] Failed to parse #speaker-notes JSON:', e);
+        this._notes = [];
+      }
+    }
+
+    _restoreIndex() {
+      // The host's ?slide= param is delivered as a #<int> hash (1-indexed) on
+      // the iframe src. No hash → slide 1; the deck itself keeps no position
+      // state across loads.
+      const h = (location.hash || '').match(/^#(\d+)$/);
+      if (h) {
+        const n = parseInt(h[1], 10) - 1;
+        if (n >= 0 && n < this._slides.length) this._index = n;
+      }
+    }
+
+    _applyIndex({ showOverlay = true, broadcast = true, reason = 'init' } = {}) {
+      if (!this._slides.length) return;
+      const prev = this._prevIndex == null ? -1 : this._prevIndex;
+      const curr = this._index;
+      // Keep the iframe's own hash in sync so an in-iframe location.reload()
+      // (reload banner path in viewer-handle.ts) lands on the current slide,
+      // not the stale deep-link hash from initial load.
+      try { history.replaceState(null, '', '#' + (curr + 1)); } catch (e) {}
+      this._slides.forEach((s, i) => {
+        if (i === curr) s.setAttribute('data-deck-active', '');
+        else s.removeAttribute('data-deck-active');
+      });
+      if (this._countEl) this._countEl.textContent = String(curr + 1);
+      // Follow-scroll on every navigation (init deep-link, keyboard, click,
+      // tap, external goTo) — the only time we *don't* want the rail to
+      // track current is after a rail-internal mutation, where _renderRail
+      // has already restored the user's scroll position and yanking back to
+      // current would undo it.
+      this._syncRail(reason !== 'mutation');
+
+      if (broadcast) {
+        // (1) Legacy: host-window postMessage for speaker-notes renderers.
+        try { window.postMessage({ slideIndexChanged: curr, deckTotal: this._slides.length, deckSkipped: this._skippedIndices() }, '*'); } catch (e) {}
+
+        // (2) In-page CustomEvent on the <deck-stage> element itself.
+        //     Bubbles and composes out of shadow DOM so slide code can listen:
+        //       document.querySelector('deck-stage').addEventListener('slidechange', e => {
+        //         e.detail.index, e.detail.previousIndex, e.detail.total, e.detail.slide, e.detail.reason
+        //       });
+        const detail = {
+          index: curr,
+          previousIndex: prev,
+          total: this._slides.length,
+          slide: this._slides[curr] || null,
+          previousSlide: prev >= 0 ? (this._slides[prev] || null) : null,
+          reason: reason, // 'init' | 'keyboard' | 'click' | 'tap' | 'api'
+        };
+        this.dispatchEvent(new CustomEvent('slidechange', {
+          detail,
+          bubbles: true,
+          composed: true,
+        }));
+      }
+
+      this._prevIndex = curr;
+      if (showOverlay) this._flashOverlay();
+    }
+
+    _flashOverlay() {
+      // Host posts __omelette_presenting while in fullscreen/tab presentation
+      // mode — suppress the nav footer entirely (both hover and slide-change
+      // flash) so the audience sees clean slides.
+      if (!this._overlay || this._presenting) return;
+      this._overlay.setAttribute('data-visible', '');
+      if (this._hideTimer) clearTimeout(this._hideTimer);
+      this._hideTimer = setTimeout(() => {
+        this._overlay.removeAttribute('data-visible');
+      }, OVERLAY_HIDE_MS);
+    }
+
+    _railWidth() {
+      // State-based, no offsetWidth: the first _fit() can run before the
+      // rail has had layout on some load paths, and a 0 there paints the
+      // slide full-width for one frame before the post-slotchange _fit()
+      // corrects it.
+      if (!this._railEnabled || !this._railVisible || this.hasAttribute('no-rail')
+          || this.hasAttribute('noscale') || this._presenting || this._previewMode
+          || NARROW_MQ.matches) return 0;
+      return this._railPx || 0;
+    }
+
+    _fit() {
+      if (!this._canvas) return;
+      const stage = this._canvas.parentElement;
+      // PPTX export sets noscale so the DOM capture sees authored-size
+      // geometry — the scaled canvas is in shadow DOM, so the exporter's
+      // resetTransformSelector can't reach .canvas.style.transform directly.
+      if (this.hasAttribute('noscale')) {
+        this._canvas.style.transform = 'none';
+        if (stage) stage.style.left = '0';
+        if (this._overlay) this._overlay.style.marginLeft = '0';
+        return;
+      }
+      const rw = this._railWidth();
+      if (stage) stage.style.left = rw + 'px';
+      // Overlay is centred on the viewport via left:50% + translate(-50%);
+      // marginLeft shifts the centre by rw/2 so it lands in the middle of
+      // the [rw, innerWidth] stage region.
+      if (this._overlay) this._overlay.style.marginLeft = (rw / 2) + 'px';
+      const vw = window.innerWidth - rw;
+      const vh = window.innerHeight;
+      const s = Math.min(vw / this.designWidth, vh / this.designHeight);
+      this._canvas.style.transform = `scale(${s})`;
+    }
+
+    _onResize() {
+      this._fit();
+      // Crossing the narrow-viewport breakpoint reveals the rail — rerun the
+      // thumbnail scale the same way _setRailWidth does.
+      if (!this._scaleRaf) {
+        this._scaleRaf = requestAnimationFrame(() => {
+          this._scaleRaf = null;
+          this._scaleThumbs();
+        });
+      }
+    }
+
+    _onMouseMove() {
+      // Keep overlay visible while mouse moves; hide after idle.
+      this._flashOverlay();
+    }
+
+    _onMessage(e) {
+      const d = e.data;
+      if (d && typeof d.__omelette_presenting === 'boolean') {
+        this._presenting = d.__omelette_presenting;
+        if (this._presenting && this._overlay) {
+          this._overlay.removeAttribute('data-visible');
+          if (this._hideTimer) clearTimeout(this._hideTimer);
+        }
+        this._syncRailHidden();
+        this._closeMenu();
+        this._closeConfirm();
+        this._fit();
+        this._scaleThumbs();
+      }
+      // Host's Preview segment (ViewerMode='none'): the rail's drag-reorder /
+      // right-click skip-delete affordances are editing chrome, so hide it
+      // while the user is just looking at the deck. Same hard-hide path as
+      // presenting; independent of the user's _railVisible preference so
+      // returning to Edit restores whatever they had.
+      if (d && typeof d.__omelette_preview_mode === 'boolean') {
+        if (d.__omelette_preview_mode === this._previewMode) return;
+        this._previewMode = d.__omelette_preview_mode;
+        this._syncRailHidden();
+        this._closeMenu();
+        this._closeConfirm();
+        this._fit();
+        this._scaleThumbs();
+      }
+      // Per-viewer show/hide, driven by the TweaksPanel's auto-injected
+      // "Thumbnail rail" toggle (or any author script). Independent of
+      // whether the Tweaks panel itself is open — closing the panel
+      // doesn't change rail visibility. Persists alongside rail width.
+      if (d && d.type === '__deck_rail_visible' && typeof d.on === 'boolean') {
+        if (d.on === this._railVisible) return;
+        this._railVisible = d.on;
+        try { localStorage.setItem('deck-stage.railVisible', d.on ? '1' : '0'); } catch (e) {}
+        // Arm the transition, commit it, then flip state — otherwise the
+        // browser coalesces both writes and nothing animates on show.
+        this.setAttribute('data-rail-anim', '');
+        void (this._rail && this._rail.offsetHeight);
+        this._syncRailHidden();
+        this._fit();
+        this._scaleThumbs();
+        clearTimeout(this._railAnimTimer);
+        this._railAnimTimer = setTimeout(() => this.removeAttribute('data-rail-anim'), 220);
+      }
+      if (d && d.type === '__omelette_rail_enabled') this._enableRail();
+    }
+
+    _syncRailHidden() {
+      if (!this._rail) return;
+      // data-presenting is the hard hide (display:none) for flag-off,
+      // presentation mode, and the host's Preview segment — instant, no
+      // transition. data-user-hidden is the soft hide (translateX(-100%))
+      // for the viewer's rail toggle, so show/hide slides under
+      // :host([data-rail-anim]).
+      const hard = !this._railEnabled || this._presenting || this._previewMode;
+      if (hard) this._rail.setAttribute('data-presenting', '');
+      else this._rail.removeAttribute('data-presenting');
+      if (!this._railVisible) this._rail.setAttribute('data-user-hidden', '');
+      else this._rail.removeAttribute('data-user-hidden');
+      // translateX hide leaves thumbs (tabIndex=0) in the tab order —
+      // inert keeps them unfocusable while the rail is off-screen.
+      this._rail.inert = hard || !this._railVisible;
+    }
+
+    _onTap(e) {
+      // Touch-only — keyboard + the overlay toolbar cover nav on desktop.
+      if (FINE_POINTER_MQ.matches) return;
+      // Only taps that land on the stage (slide content or letterbox); the
+      // overlay / rail / menus are siblings with their own click handlers.
+      const path = e.composedPath();
+      if (!this._stage || !path.includes(this._stage)) return;
+      // Let interactive slide content keep the tap. composedPath (not
+      // e.target.closest) so we see through open shadow roots — a <button>
+      // inside a slide-authored custom element retargets e.target to the
+      // host but still appears in the composed path.
+      if (e.defaultPrevented) return;
+      for (const n of path) {
+        if (n === this._stage) break;
+        if (n.matches && n.matches(INTERACTIVE_SEL)) return;
+      }
+      e.preventDefault();
+      const rw = this._railWidth();
+      const mid = rw + (window.innerWidth - rw) / 2;
+      this._advance(e.clientX < mid ? -1 : 1, 'tap');
+    }
+
+    _onKey(e) {
+      // Ignore when the user is typing.
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      // Confirm dialog swallows nav keys while open; Escape cancels. Enter
+      // is left to the focused button's native activation so Tab→Cancel
+      // →Enter activates Cancel, not the window-level confirm path.
+      if (this._confirm && this._confirm.hasAttribute('data-open')) {
+        if (e.key === 'Escape') { this._closeConfirm(); e.preventDefault(); }
+        return;
+      }
+      if (e.key === 'Escape' && this._menu && this._menu.hasAttribute('data-open')) {
+        this._closeMenu();
+        e.preventDefault();
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const key = e.key;
+      let handled = true;
+
+      if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') {
+        this._advance(1, 'keyboard');
+      } else if (key === 'ArrowLeft' || key === 'PageUp') {
+        this._advance(-1, 'keyboard');
+      } else if (key === 'Home') {
+        this._go(0, 'keyboard');
+      } else if (key === 'End') {
+        this._go(this._slides.length - 1, 'keyboard');
+      } else if (key === 'r' || key === 'R') {
+        this._go(0, 'keyboard');
+      } else if (/^[0-9]$/.test(key)) {
+        // 1..9 jump to that slide; 0 jumps to 10.
+        const n = key === '0' ? 9 : parseInt(key, 10) - 1;
+        if (n < this._slides.length) this._go(n, 'keyboard');
+      } else {
+        handled = false;
+      }
+
+      if (handled) {
+        e.preventDefault();
+        this._flashOverlay();
+      }
+    }
+
+    _go(i, reason = 'api') {
+      if (!this._slides.length) return;
+      const clamped = Math.max(0, Math.min(this._slides.length - 1, i));
+      if (clamped === this._index) {
+        this._flashOverlay();
+        return;
+      }
+      this._index = clamped;
+      this._applyIndex({ showOverlay: true, broadcast: true, reason });
+    }
+
+    /** Step forward/back skipping any slide marked data-deck-skip. Falls
+     *  back to _go's clamp-at-ends behaviour (flash overlay) when there's
+     *  nothing further in that direction. */
+    _advance(dir, reason) {
+      if (!this._slides.length) return;
+      let i = this._index + dir;
+      while (i >= 0 && i < this._slides.length && this._slides[i].hasAttribute('data-deck-skip')) {
+        i += dir;
+      }
+      if (i < 0 || i >= this._slides.length) { this._flashOverlay(); return; }
+      this._go(i, reason);
+    }
+
+    // ── Thumbnail rail ────────────────────────────────────────────────────
+    //
+    // Thumbs are keyed by slide element and reused across _renderRail()
+    // calls, so a reorder/delete is an O(changed) DOM shuffle instead of an
+    // O(N) teardown-and-re-clone. Each thumb starts as a lightweight shell
+    // (num + empty frame); the clone is materialized lazily by an
+    // IntersectionObserver when the frame scrolls into (or near) view, so
+    // only visible-ish slides pay the clone + image-decode cost.
+
+    _renderRail() {
+      if (!this._rail || !this._railEnabled) { this._thumbs = []; return; }
+      // FLIP: record each *materialized* thumb's top before the reconcile.
+      // Off-screen (non-materialized) thumbs don't need the animation and
+      // skipping their getBoundingClientRect saves a forced layout per
+      // off-screen thumb on large decks.
+      const prevTops = new Map();
+      (this._thumbs || []).forEach(({ thumb, slide, host }) => {
+        if (host) prevTops.set(slide, thumb.getBoundingClientRect().top);
+      });
+      const st = this._rail.scrollTop;
+
+      // Reconcile: reuse thumbs that already exist for a slide, create
+      // shells for new slides, drop thumbs for removed slides.
+      const bySlide = new Map();
+      (this._thumbs || []).forEach((t) => bySlide.set(t.slide, t));
+      const next = [];
+      this._slides.forEach((slide) => {
+        let t = bySlide.get(slide);
+        if (t) bySlide.delete(slide);
+        else t = this._makeThumb(slide);
+        next.push(t);
+      });
+      // Orphans — slides removed since last render.
+      bySlide.forEach((t) => {
+        if (this._railObserver) this._railObserver.unobserve(t.frame);
+        t.thumb.remove();
+      });
+      // Put thumbs into document order to match _slides. insertBefore on
+      // an already-correctly-placed node is a no-op, so this is cheap
+      // when nothing moved.
+      next.forEach((t, i) => {
+        const want = t.thumb;
+        const at = this._rail.children[i];
+        if (at !== want) this._rail.insertBefore(want, at || null);
+        t.i = i;
+        t.num.textContent = String(i + 1);
+        if (t.slide.hasAttribute('data-deck-skip')) t.thumb.setAttribute('data-skip', '');
+        else t.thumb.removeAttribute('data-skip');
+      });
+      this._thumbs = next;
+
+      this._rail.scrollTop = st;
+      if (prevTops.size) {
+        const moved = [];
+        this._thumbs.forEach(({ thumb, slide }) => {
+          const old = prevTops.get(slide);
+          if (old == null) return;
+          const dy = old - thumb.getBoundingClientRect().top;
+          if (Math.abs(dy) < 1) return;
+          thumb.style.transition = 'none';
+          thumb.style.transform = `translateY(${dy}px)`;
+          moved.push(thumb);
+        });
+        if (moved.length) {
+          // Commit the inverted positions before flipping the transition
+          // on — otherwise the browser coalesces both style writes and
+          // nothing animates.
+          void this._rail.offsetHeight;
+          moved.forEach((t) => {
+            t.style.transition = 'transform 180ms cubic-bezier(.2,.7,.3,1)';
+            t.style.transform = '';
+          });
+          setTimeout(() => moved.forEach((t) => { t.style.transition = ''; }), 220);
+        }
+      }
+      requestAnimationFrame(() => this._scaleThumbs());
+      this._syncRail(false);
+    }
+
+    /** Create a lightweight thumb shell for one slide. The clone is
+     *  materialized later by the IntersectionObserver. Event handlers
+     *  look up the thumb's *current* index (via _thumbs.indexOf) so the
+     *  same element can be reused across reorders. */
+    _makeThumb(slide) {
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      thumb.tabIndex = 0;
+      const num = document.createElement('div');
+      num.className = 'num';
+      const frame = document.createElement('div');
+      frame.className = 'frame';
+      thumb.append(num, frame);
+
+      const entry = { thumb, num, frame, slide, clone: null, host: null, i: -1 };
+      // entry.i is refreshed on every _renderRail reconcile pass, so
+      // handlers read the thumb's current position without an O(N) scan.
+      const idx = () => entry.i;
+
+      thumb.addEventListener('click', () => this._go(idx(), 'click'));
+      // ↑/↓ step through the rail when a thumb has focus. _go clamps at the
+      // ends and _applyIndex→_syncRail scrolls the new current thumb into
+      // view; we move focus to it (preventScroll — _syncRail already
+      // scrolled) so a held key walks the whole list. stopPropagation keeps
+      // this out of the window-level _onKey nav handler.
+      thumb.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        e.preventDefault();
+        e.stopPropagation();
+        this._go(idx() + (e.key === 'ArrowDown' ? 1 : -1), 'keyboard');
+        const cur = this._thumbs && this._thumbs[this._index];
+        if (cur) cur.thumb.focus({ preventScroll: true });
+      });
+      thumb.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        this._openMenu(idx(), e.clientX, e.clientY);
+      });
+      thumb.draggable = true;
+      thumb.addEventListener('dragstart', (e) => {
+        this._dragFrom = idx();
+        thumb.setAttribute('data-dragging', '');
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', String(this._dragFrom)); } catch (err) {}
+      });
+      thumb.addEventListener('dragend', () => {
+        thumb.removeAttribute('data-dragging');
+        this._clearDrop();
+        this._dragFrom = null;
+      });
+      thumb.addEventListener('dragover', (e) => {
+        if (this._dragFrom == null) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        const r = thumb.getBoundingClientRect();
+        this._setDrop(idx(), e.clientY < r.top + r.height / 2 ? 'before' : 'after');
+      });
+      thumb.addEventListener('drop', (e) => {
+        if (this._dragFrom == null) return;
+        e.preventDefault();
+        const i = idx();
+        const r = thumb.getBoundingClientRect();
+        let to = e.clientY >= r.top + r.height / 2 ? i + 1 : i;
+        if (this._dragFrom < to) to--;
+        const from = this._dragFrom;
+        this._clearDrop();
+        this._dragFrom = null;
+        if (to !== from) this._moveSlide(from, to);
+      });
+
+      if (this._railObserver) this._railObserver.observe(frame);
+      frame.__deckThumb = entry;
+      return entry;
+    }
+
+    /** Lazily build the clone for a thumb that has scrolled into view. */
+    _materialize(entry) {
+      if (entry.host) return;
+      const dw = this.designWidth, dh = this.designHeight;
+      let clone = entry.slide.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.removeAttribute('data-deck-active');
+      clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      // Neuter heavy media; replace <video> with its poster so the box
+      // keeps a visual. <iframe>/<audio> become empty placeholders.
+      clone.querySelectorAll('iframe, audio, object, embed').forEach((el) => {
+        el.removeAttribute('src');
+        el.removeAttribute('srcdoc');
+        el.removeAttribute('data');
+        el.innerHTML = '';
+      });
+      clone.querySelectorAll('video').forEach((el) => {
+        if (!el.poster) { el.removeAttribute('src'); el.innerHTML = ''; return; }
+        const img = document.createElement('img');
+        img.src = el.poster;
+        img.alt = '';
+        img.style.cssText = el.style.cssText + ';object-fit:cover;width:100%;height:100%;';
+        img.className = el.className;
+        el.replaceWith(img);
+      });
+      // Images: defer decode and let the browser pick the smallest
+      // srcset candidate for the ~140px thumb. Same-URL clones reuse the
+      // slide's decoded bitmap (URL-keyed cache), so the remaining cost
+      // is paint/composite — lazy+async keeps that off the main thread.
+      clone.querySelectorAll('img').forEach((el) => {
+        el.loading = 'lazy';
+        el.decoding = 'async';
+        if (el.srcset) el.sizes = (this._railPx || 188) + 'px';
+      });
+      // Custom elements inside the slide would have their
+      // connectedCallback fire when the clone is appended. Replace them
+      // with inert boxes so a component-heavy deck doesn't run N copies
+      // of each component's mount logic in the rail. Children are
+      // preserved so layout-wrapper elements (<my-column><h2>…</h2>)
+      // still show their authored content; the querySelectorAll NodeList
+      // is static, so nested custom elements in the moved subtree are
+      // still visited on later iterations.
+      const neuter = (el) => {
+        const box = document.createElement('div');
+        box.style.cssText = (el.getAttribute('style') || '') +
+          ';background:rgba(0,0,0,0.06);border:1px dashed rgba(0,0,0,0.15);';
+        box.className = el.className;
+        // Preserve theming/i18n hooks so [data-*] / :lang() / [dir]
+        // descendant selectors still match the neutered root.
+        for (const a of el.attributes) {
+          const n = a.name;
+          if (n.startsWith('data-') || n.startsWith('aria-') ||
+              n === 'lang' || n === 'dir' || n === 'role' || n === 'title') {
+            box.setAttribute(n, a.value);
+          }
+        }
+        while (el.firstChild) box.appendChild(el.firstChild);
+        return box;
+      };
+      // querySelectorAll('*') returns descendants only — a custom-element
+      // slide root (<my-slide>…</my-slide>) would slip through and upgrade
+      // on append. Swap the root first.
+      if (clone.tagName.includes('-')) clone = neuter(clone);
+      clone.querySelectorAll('*').forEach((el) => {
+        if (el.tagName.includes('-')) el.replaceWith(neuter(el));
+      });
+      clone.style.cssText += ';position:absolute;top:0;left:0;transform-origin:0 0;' +
+        'pointer-events:none;width:' + dw + 'px;height:' + dh + 'px;' +
+        'box-sizing:border-box;overflow:hidden;visibility:visible;opacity:1;';
+      const host = document.createElement('div');
+      host.style.cssText = 'position:absolute;inset:0;';
+      this._syncThumbHostAttrs(host);
+      const sr = host.attachShadow({ mode: 'open' });
+      if (this._adoptedSheet) sr.adoptedStyleSheets = [this._adoptedSheet];
+      else {
+        const st = document.createElement('style');
+        st.textContent = this._authorCss || '';
+        sr.appendChild(st);
+      }
+      sr.appendChild(clone);
+      entry.frame.appendChild(host);
+      entry.host = host;
+      entry.clone = clone;
+      if (this._thumbScale) clone.style.transform = 'scale(' + this._thumbScale + ')';
+      // Once materialized the IO callback is a no-op early-return —
+      // unobserve so scroll doesn't keep firing it.
+      if (this._railObserver) this._railObserver.unobserve(entry.frame);
+    }
+
+    /** Re-clone a single thumb (live-update path). No-op if the thumb
+     *  hasn't been materialized yet — it'll pick up current content when
+     *  it scrolls into view. */
+    _refreshThumb(slide) {
+      const entry = (this._thumbs || []).find((t) => t.slide === slide);
+      if (!entry || !entry.host) return;
+      entry.host.remove();
+      entry.host = entry.clone = null;
+      this._materialize(entry);
+    }
+
+    _scaleThumbs() {
+      if (!this._thumbs || !this._thumbs.length) return;
+      // Every frame is the same width; if it reads 0 the rail is
+      // display:none (noscale / no-rail / presenting / print) — leave the
+      // clones as-is and re-run when the rail is revealed.
+      const fw = this._thumbs[0].frame.offsetWidth;
+      if (!fw) return;
+      this._thumbScale = fw / this.designWidth;
+      this._thumbs.forEach(({ clone }) => {
+        if (clone) clone.style.transform = 'scale(' + this._thumbScale + ')';
+      });
+    }
+
+    _setDrop(i, where) {
+      // dragover fires at pointer-event rate; touch only the previous
+      // and new target rather than sweeping all N thumbs.
+      const t = this._thumbs && this._thumbs[i];
+      if (this._dropOn && this._dropOn !== t) {
+        this._dropOn.thumb.removeAttribute('data-drop');
+      }
+      if (t) t.thumb.setAttribute('data-drop', where);
+      this._dropOn = t || null;
+    }
+
+    _clearDrop() {
+      if (this._dropOn) this._dropOn.thumb.removeAttribute('data-drop');
+      this._dropOn = null;
+    }
+
+    _syncRail(follow) {
+      if (!this._thumbs) return;
+      this._thumbs.forEach(({ thumb }, i) => {
+        if (i === this._index) {
+          thumb.setAttribute('data-current', '');
+          if (follow && typeof thumb.scrollIntoView === 'function') {
+            thumb.scrollIntoView({ block: 'nearest' });
+          }
+        } else {
+          thumb.removeAttribute('data-current');
+        }
+      });
+    }
+
+    _openMenu(i, x, y) {
+      if (!this._menu) return;
+      this._menuIndex = i;
+      const slide = this._slides[i];
+      const skip = slide && slide.hasAttribute('data-deck-skip');
+      this._menu.querySelector('[data-act="skip"]').textContent = skip ? 'Unskip slide' : 'Skip slide';
+      this._menu.querySelector('[data-act="up"]').disabled = i <= 0;
+      this._menu.querySelector('[data-act="down"]').disabled = i >= this._slides.length - 1;
+      this._menu.querySelector('[data-act="delete"]').disabled = this._slides.length <= 1;
+      // Place, then clamp to viewport after it's measurable.
+      this._menu.style.left = x + 'px';
+      this._menu.style.top = y + 'px';
+      this._menu.setAttribute('data-open', '');
+      const r = this._menu.getBoundingClientRect();
+      const nx = Math.min(x, window.innerWidth - r.width - 4);
+      const ny = Math.min(y, window.innerHeight - r.height - 4);
+      this._menu.style.left = Math.max(4, nx) + 'px';
+      this._menu.style.top = Math.max(4, ny) + 'px';
+    }
+
+    _closeMenu() {
+      if (this._menu) this._menu.removeAttribute('data-open');
+      this._menuIndex = -1;
+    }
+
+    _openConfirm(i) {
+      if (!this._confirm) return;
+      this._confirmIndex = i;
+      this._confirm.querySelector('.title').textContent = 'Delete slide ' + (i + 1) + '?';
+      this._confirm.setAttribute('data-open', '');
+      const btn = this._confirm.querySelector('.danger');
+      if (btn && btn.focus) btn.focus();
+    }
+
+    _closeConfirm() {
+      if (this._confirm) this._confirm.removeAttribute('data-open');
+      this._confirmIndex = -1;
+    }
+
+    _emitDeckChange(detail) {
+      this.dispatchEvent(new CustomEvent('deckchange', {
+        detail, bubbles: true, composed: true,
+      }));
+    }
+
+    _deleteSlide(i) {
+      const slide = this._slides[i];
+      if (!slide || this._slides.length <= 1) return;
+      const wasCurrent = i === this._index;
+      if (i < this._index || (wasCurrent && i === this._slides.length - 1)) this._index--;
+      this._squelchSlotChange = true;
+      slide.remove();
+      this._emitDeckChange({ action: 'delete', from: i, slide });
+      this._collectSlides();
+      this._applyIndex({ showOverlay: true, broadcast: true, reason: 'mutation' });
+    }
+
+    _toggleSkip(i) {
+      const slide = this._slides[i];
+      if (!slide) return;
+      const on = !slide.hasAttribute('data-deck-skip');
+      if (on) slide.setAttribute('data-deck-skip', '');
+      else slide.removeAttribute('data-deck-skip');
+      if (this._thumbs && this._thumbs[i]) {
+        if (on) this._thumbs[i].thumb.setAttribute('data-skip', '');
+        else this._thumbs[i].thumb.removeAttribute('data-skip');
+      }
+      this._markLastVisible();
+      this._emitDeckChange({ action: on ? 'skip' : 'unskip', from: i, slide });
+      // Re-broadcast so the presenter popup's prev/next thumbnails re-pick
+      // the nearest non-skipped slide without waiting for a nav event.
+      try { window.postMessage({ slideIndexChanged: this._index, deckTotal: this._slides.length, deckSkipped: this._skippedIndices() }, '*'); } catch (e) {}
+    }
+
+    _skippedIndices() {
+      const out = [];
+      for (let i = 0; i < this._slides.length; i++) {
+        if (this._slides[i].hasAttribute('data-deck-skip')) out.push(i);
+      }
+      return out;
+    }
+
+    _moveSlide(i, j) {
+      if (j < 0 || j >= this._slides.length || j === i) return;
+      const slide = this._slides[i];
+      const ref = j < i ? this._slides[j] : this._slides[j].nextSibling;
+      // Track the active slide across the reorder so the same content
+      // stays on screen.
+      const cur = this._index;
+      if (cur === i) this._index = j;
+      else if (i < cur && j >= cur) this._index = cur - 1;
+      else if (i > cur && j <= cur) this._index = cur + 1;
+      this._squelchSlotChange = true;
+      this.insertBefore(slide, ref);
+      this._emitDeckChange({ action: 'move', from: i, to: j, slide });
+      this._collectSlides();
+      this._applyIndex({ showOverlay: false, broadcast: true, reason: 'mutation' });
+    }
+
+    // Public API ------------------------------------------------------------
+
+    /** Current slide index (0-based). */
+    get index() { return this._index; }
+    /** Total slide count. */
+    get length() { return this._slides.length; }
+    /** Programmatically navigate. */
+    goTo(i) { this._go(i, 'api'); }
+    next() { this._advance(1, 'api'); }
+    prev() { this._advance(-1, 'api'); }
+    reset() { this._go(0, 'api'); }
+  }
+
+  if (!customElements.get('deck-stage')) {
+    customElements.define('deck-stage', DeckStage);
+  }
+})();
+
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script type="text/babel">
+// @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
+
+/* BEGIN USAGE */
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+// Exports (to window): useTweaks, TweaksPanel, TweakSection, TweakRow, TweakSlider,
+//   TweakToggle, TweakRadio, TweakSelect, TweakText, TweakNumber, TweakColor, TweakButton.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// TweakRadio is the segmented control for 2–3 short options (auto-falls-back to
+// TweakSelect past ~16/~10 chars per label); reach for TweakSelect directly when
+// options are many or long. For color tweaks always curate 3-4 options rather than
+// a free picker; an option can also be a whole 2–5 color palette (the stored value
+// is the array). The Tweak* controls are a floor, not a ceiling — build custom
+// controls inside the panel if a tweak calls for UI they don't cover.
+/* END USAGE */
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-omelette-chrome=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "red": "#8C1D24",
+  "gold": "#B68A3E",
+  "titleScale": 64
+}/*EDITMODE-END*/;
+
+function deepen(hex, f){
+  const n = parseInt(hex.slice(1),16);
+  let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  r=Math.round(r*f); g=Math.round(g*f); b=Math.round(b*f);
+  return '#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+
+function App(){
+  const [t,setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(()=>{
+    const r = document.documentElement.style;
+    r.setProperty('--red', t.red);
+    r.setProperty('--red-deep', deepen(t.red,0.78));
+    r.setProperty('--red-ink', deepen(t.red,0.55));
+    r.setProperty('--gold', t.gold);
+    r.setProperty('--gold-soft', deepen(t.gold,1.18).length===7?deepen(t.gold,1.18):t.gold);
+    r.setProperty('--type-title', t.titleScale+'px');
+  },[t]);
+  return (
+    <TweaksPanel>
+      <TweakSection label="Tông màu" />
+      <TweakColor label="Đỏ chủ đạo" value={t.red}
+        options={['#8C1D24','#9B1C1C','#7A1530','#A33327']}
+        onChange={(v)=>setTweak('red',v)} />
+      <TweakColor label="Vàng đồng" value={t.gold}
+        options={['#B68A3E','#C9A24B','#A8842F','#BF9B5F']}
+        onChange={(v)=>setTweak('gold',v)} />
+      <TweakSection label="Kích thước" />
+      <TweakSlider label="Cỡ tiêu đề" value={t.titleScale} min={52} max={76} step={2} unit="px"
+        onChange={(v)=>setTweak('titleScale',v)} />
+    </TweaksPanel>
+  );
+}
+ReactDOM.createRoot(document.getElementById('tweaks-root')).render(<App/>);
+</script>
+</body>
+</html>
